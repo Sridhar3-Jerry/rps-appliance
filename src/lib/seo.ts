@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BUSINESS_CONFIG } from "@/config/business";
-import type { FaqItem } from "@/types";
+import { en } from "@/locales/en";
+import type { ApplianceKey, FaqItem } from "@/types";
 
 export function getSiteUrl(): string {
   return BUSINESS_CONFIG.siteUrl.replace(/\/+$/, "");
@@ -9,7 +10,7 @@ export function getSiteUrl(): string {
 interface PageMetadataOptions {
   title: string;
   description: string;
-  path: "/" | "/services" | "/about" | "/contact";
+  path: "/" | "/services" | "/about" | "/contact" | `/services/${ApplianceKey}`;
   keywords?: string[];
   ogImage?: string;
   ogImageAlt?: string;
@@ -33,11 +34,6 @@ export function buildPageMetadata({
     ...(keywords && keywords.length > 0 ? { keywords } : {}),
     alternates: {
       canonical: canonicalUrl,
-      languages: {
-        "en-IN": canonicalUrl,
-        "ta-IN": canonicalUrl,
-        "x-default": canonicalUrl,
-      },
     },
     robots: {
       index: true,
@@ -57,12 +53,9 @@ export function buildPageMetadata({
       description,
       url: canonicalUrl,
       locale: "en_IN",
-      alternateLocale: ["ta_IN"],
       images: [
         {
           url: absoluteImage,
-          width: 1200,
-          height: 900,
           alt: ogImageAlt,
         },
       ],
@@ -157,38 +150,21 @@ export function buildLocalBusinessSchema() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Home Appliance Services",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Air Conditioner (AC) Service, Repair, Gas Refill & Installation",
-            url: `${siteUrl}/services#ac`,
-          },
+      itemListElement: en.servicesPage.sections.map((section) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          "@id": `${siteUrl}/services/${section.id}#service`,
+          name: section.title,
+          url: `${siteUrl}/services/${section.id}`,
         },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Refrigerator Cooling, Compressor Repair & Maintenance",
-            url: `${siteUrl}/services#refrigerator`,
-          },
-        },
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: "Washing Machine Service, Drainage & General Repair",
-            url: `${siteUrl}/services#washing-machine`,
-          },
-        },
-      ],
+      })),
     },
   };
 }
 
 export function buildBreadcrumbSchema(
-  items: Array<{ name: string; path: string }>
+  items: Array<{ name: string; path: string }>,
 ) {
   const siteUrl = getSiteUrl();
   return {

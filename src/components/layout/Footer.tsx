@@ -79,7 +79,7 @@ export function Footer() {
             <ul className="mt-3 flex flex-col gap-1 text-sm sm:mt-4 sm:gap-2.5">
               <li>
                 <Link
-                  href="/services#ac"
+                  href="/services/ac"
                   className="inline-flex min-h-9 items-center transition-colors hover:text-[var(--brand-primary)] sm:min-h-0"
                 >
                   {t.footer.acService}
@@ -87,7 +87,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/services#refrigerator"
+                  href="/services/refrigerator"
                   className="inline-flex min-h-9 items-center transition-colors hover:text-[var(--brand-primary)] sm:min-h-0"
                 >
                   {t.footer.fridgeService}
@@ -95,7 +95,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/services#washing-machine"
+                  href="/services/washing-machine"
                   className="inline-flex min-h-9 items-center transition-colors hover:text-[var(--brand-primary)] sm:min-h-0"
                 >
                   {t.footer.washerService}

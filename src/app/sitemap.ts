@@ -1,32 +1,31 @@
+import { en } from "@/locales/en";
 import type { MetadataRoute } from "next";
 import { getSiteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = getSiteUrl();
-  const lastModified = new Date();
 
   return [
+    ...en.servicesPage.sections.map(({ id }) => ({
+      url: `${baseUrl}/services/${id}`,
+    })),
     {
       url: `${baseUrl}/`,
-      lastModified,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
       url: `${baseUrl}/services`,
-      lastModified,
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified,
       changeFrequency: "monthly",
       priority: 0.7,
     },

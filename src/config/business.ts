@@ -11,7 +11,10 @@ export const BUSINESS_CONFIG = {
   legalName: "RPS Appliances",
 
   /** Canonical site URL used for SEO, Open Graph, sitemap.xml, and robots.txt */
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://rpsappliances.example",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
 
   /** Flag to surface a subtle placeholder notice when real details are not yet configured */
   usingPlaceholderContacts: true,

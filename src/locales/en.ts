@@ -10,19 +10,19 @@ export const en: TranslationDictionary = {
         "24×7 doorstep AC, refrigerator, and washing machine repair, installation & gas refill service in Linemedu, Salem. Call or WhatsApp +91 72004 58846.",
     },
     services: {
-      title: "AC, Fridge & Washing Machine Services in Salem | RPS Appliances",
+      title: "Appliance Services in Salem | Repairs, Cleaning & Installation",
       description:
-        "Expert AC jet wash, gas refill, installation, refrigerator cooling & compressor repair, and washing machine drainage service in Salem. 24×7 support.",
+        "Explore 12 services for ACs, refrigerators and washing machines in Salem. Compare cleaning, installation and repair options and request a technician visit.",
     },
     about: {
       title: "About RPS Appliances | Trusted Appliance Repair in Salem",
       description:
-        "Learn about RPS Appliances in Linemedu, Salem — our mission, clear diagnosis process, and commitment to reliable AC, fridge & washing machine care.",
+        "Meet RPS Appliances in Linemedu, Salem. Learn how we inspect appliance faults, explain repair options and arrange doorstep service.",
     },
     contact: {
       title: "Contact RPS Appliances Salem | Book 24×7 Appliance Service",
       description:
-        "Book 24×7 AC, refrigerator, or washing machine service in Salem. Visit 45/34 New Trichy Branch Road 1, Linemedu, or call/WhatsApp +91 72004 58846.",
+        "Call or WhatsApp +91 72004 58846 for AC, fridge or washing machine service in Salem. Find our Linemedu address or send a service enquiry online.",
     },
   },
   common: {

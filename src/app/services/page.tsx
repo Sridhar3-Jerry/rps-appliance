@@ -46,9 +46,10 @@ const servicesCatalogSchema = {
       position: idx + 1,
       item: {
         "@type": "Service",
+        "@id": `${siteUrl}/services/${section.id}#service`,
         name: section.title,
         description: section.description,
-        url: `${siteUrl}/services#${section.id}`,
+        url: `${siteUrl}/services/${section.id}`,
         provider: {
           "@id": `${siteUrl}/#localbusiness`,
         },
