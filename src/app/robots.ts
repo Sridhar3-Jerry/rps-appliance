@@ -1,12 +1,15 @@
 import type { MetadataRoute } from "next";
-import { BUSINESS_CONFIG } from "@/config/business";
+import { getSiteUrl } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
+  const siteUrl = getSiteUrl();
+
   return {
     rules: {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: `${BUSINESS_CONFIG.siteUrl}/sitemap.xml`,
+    sitemap: `${siteUrl}/sitemap.xml`,
+    host: siteUrl,
   };
 }

@@ -31,7 +31,7 @@ export function FloatingContactButtons() {
 
   return (
     <div
-      className="floating-safe-pos fixed z-50 flex flex-col items-end gap-2.5 sm:gap-3.5"
+      className="floating-safe-pos fixed z-40 flex flex-col items-end gap-2.5 sm:gap-3.5"
       aria-label="Quick contact actions"
     >
       {/* Phone Call Floating Button (staggered bounce + subtle ring + pulse) */}

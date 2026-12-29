@@ -5,7 +5,13 @@ import { TrackingScripts } from "@/components/analytics/TrackingScripts";
 import { FloatingContactButtons } from "@/components/layout/FloatingContactButtons";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { BUSINESS_CONFIG } from "@/config/business";
+import {
+  buildLocalBusinessSchema,
+  buildWebSiteSchema,
+  getSiteUrl,
+} from "@/lib/seo";
 import { ContactContextProvider } from "@/providers/ContactContextProvider";
 import { LanguageProvider } from "@/providers/LanguageProvider";
 import { MotionConfigProvider } from "@/providers/MotionConfigProvider";
@@ -36,29 +42,47 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(BUSINESS_CONFIG.siteUrl),
+  metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "RPS Appliances | AC, Refrigerator & Washing Machine Repair Service",
+    default: "RPS Appliances Salem | 24×7 AC, Fridge & Washing Machine Service",
     template: "%s",
   },
   description:
-    "Professional doorstep service, repair, installation, and maintenance for air conditioners, refrigerators, and washing machines.",
+    "24×7 doorstep AC, refrigerator, and washing machine repair, installation & gas refill service in Linemedu, Salem. Call or WhatsApp +91 72004 58846.",
   applicationName: BUSINESS_CONFIG.name,
+  authors: [{ name: BUSINESS_CONFIG.name }],
+  creator: BUSINESS_CONFIG.name,
+  publisher: BUSINESS_CONFIG.name,
+  category: "Home Appliance Repair Service",
+  formatDetection: {
+    telephone: true,
+    address: true,
+    email: true,
+  },
   keywords: [
     "RPS Appliances",
-    "AC service",
-    "AC repair",
-    "AC installation",
-    "AC gas refill",
-    "refrigerator repair",
-    "fridge service",
-    "washing machine repair",
-    "washing machine service",
-    "home appliance repair",
+    "RPS Appliances Salem",
+    "AC service Salem",
+    "AC repair Salem",
+    "AC installation Salem",
+    "AC gas refill Salem",
+    "refrigerator repair Salem",
+    "fridge service Salem",
+    "washing machine repair Salem",
+    "washing machine service Salem",
+    "home appliance repair Linemedu Salem",
+    "24x7 AC repair Salem",
   ],
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
@@ -81,38 +105,8 @@ const NO_FLASH_SCRIPT = `
 })();
 `;
 
-const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  name: BUSINESS_CONFIG.legalName,
-  description:
-    "Doorstep home appliance service, repair, installation, and maintenance specializing exclusively in air conditioners, refrigerators, and washing machines.",
-  url: BUSINESS_CONFIG.siteUrl,
-  image: `${BUSINESS_CONFIG.siteUrl}/images/hero-technician.jpg`,
-  ...(BUSINESS_CONFIG.usingPlaceholderContacts
-    ? {}
-    : {
-        telephone: BUSINESS_CONFIG.contact.phoneHref,
-        email: BUSINESS_CONFIG.contact.email,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: BUSINESS_CONFIG.address.streetAddress,
-          addressLocality: BUSINESS_CONFIG.address.locality,
-          addressRegion: BUSINESS_CONFIG.address.region,
-          postalCode: BUSINESS_CONFIG.address.postalCode,
-          addressCountry: BUSINESS_CONFIG.address.country,
-        },
-        openingHoursSpecification:
-          BUSINESS_CONFIG.hours.openingHoursSpecification,
-      }),
-  areaServed: BUSINESS_CONFIG.address.region,
-  knowsLanguage: ["en", "ta"],
-  serviceType: [
-    "Air Conditioner Service, Repair and Installation",
-    "Refrigerator Service and Repair",
-    "Washing Machine Service and Repair",
-  ],
-};
+const localBusinessSchema = buildLocalBusinessSchema();
+const webSiteSchema = buildWebSiteSchema();
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
@@ -123,12 +117,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: NO_FLASH_SCRIPT }} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(localBusinessSchema),
-          }}
-        />
+        <JsonLd data={localBusinessSchema} />
+        <JsonLd data={webSiteSchema} />
       </head>
       <body className="flex min-h-screen flex-col overflow-x-clip bg-[var(--bg-page)] text-[var(--text-primary)] antialiased">
         <a

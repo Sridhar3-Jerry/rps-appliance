@@ -49,6 +49,7 @@ export function ProblemSelectorSection() {
   const [selectedProblemId, setSelectedProblemId] = useState<string>(
     t.home.problemSelector.problems.ac[0].id
   );
+  const [hasInteracted, setHasInteracted] = useState(false);
 
   const problemsForAppliance = t.home.problemSelector.problems[selectedAppliance];
   const activeProblem =
@@ -64,12 +65,14 @@ export function ProblemSelectorSection() {
   const telHref = toTelHref(BUSINESS_CONFIG.contact.phoneHref);
 
   useEffect(() => {
+    if (!hasInteracted) return;
     setActiveAppliance(selectedAppliance);
     setCustomWhatsappMessage(generatedMessage);
     return () => {
       setCustomWhatsappMessage(null);
     };
   }, [
+    hasInteracted,
     selectedAppliance,
     generatedMessage,
     setActiveAppliance,
@@ -77,6 +80,7 @@ export function ProblemSelectorSection() {
   ]);
 
   function handleSelectAppliance(key: ApplianceKey) {
+    setHasInteracted(true);
     setSelectedAppliance(key);
     const firstProblem = t.home.problemSelector.problems[key][0];
     setSelectedProblemId(firstProblem.id);
@@ -84,6 +88,7 @@ export function ProblemSelectorSection() {
   }
 
   function handleSelectProblem(problemId: string) {
+    setHasInteracted(true);
     setSelectedProblemId(problemId);
     trackServiceSelect(selectedAppliance, problemId, locale);
   }
@@ -119,8 +124,8 @@ export function ProblemSelectorSection() {
           <SpotlightCard
             radius="1.75rem"
             hoverLift={false}
-            className="lg:col-span-7"
-            innerClassName="flex flex-col gap-6 bg-[var(--bg-subtle)]/80 p-5 sm:p-7"
+            className="min-w-0 lg:col-span-7"
+            innerClassName="flex flex-col gap-5 bg-[var(--bg-subtle)]/80 p-4 sm:gap-6 sm:p-7"
           >
             <div>
               <div className="mb-3 flex items-center gap-2.5">
@@ -142,7 +147,7 @@ export function ProblemSelectorSection() {
                       onClick={() => handleSelectAppliance(key)}
                       aria-pressed={isActive}
                       className={cn(
-                        "relative flex cursor-pointer flex-col items-start gap-2 rounded-2xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5",
+                        "relative flex min-h-14 cursor-pointer flex-row items-center gap-3 rounded-2xl border p-3 text-left transition-all duration-200 sm:min-h-0 sm:flex-col sm:items-start sm:gap-2 sm:p-4 sm:hover:-translate-y-0.5",
                         isActive
                           ? "border-[var(--brand-primary)] bg-[var(--bg-card)] text-[var(--text-primary)] shadow-[var(--shadow-card)]"
                           : "border-[var(--border-subtle)] bg-[var(--bg-card)]/65 text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-card)]"
@@ -157,7 +162,7 @@ export function ProblemSelectorSection() {
                       )}
                       <span
                         className={cn(
-                          "flex h-9 w-9 items-center justify-center rounded-xl transition-colors",
+                          "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors sm:h-9 sm:w-9",
                           isActive
                             ? "bg-[var(--brand-primary)] text-white"
                             : "bg-[var(--brand-primary-soft)] text-[var(--brand-primary)]"
@@ -167,12 +172,14 @@ export function ProblemSelectorSection() {
                           <Icon className="h-4 w-4" aria-hidden="true" />
                         </AnimatedIcon>
                       </span>
-                      <span className="text-sm font-bold text-[var(--text-primary)]">
-                        {t.appliancesShort[key]}
-                      </span>
-                      <span className="text-xs leading-snug text-[var(--text-muted)]">
-                        {ps.applianceDescriptions[key]}
-                      </span>
+                      <div className="min-w-0 flex-1">
+                        <span className="block text-sm font-bold text-[var(--text-primary)]">
+                          {t.appliancesShort[key]}
+                        </span>
+                        <span className="mt-0.5 block text-xs leading-snug text-[var(--text-muted)]">
+                          {ps.applianceDescriptions[key]}
+                        </span>
+                      </div>
                     </button>
                   );
                 })}
@@ -237,8 +244,8 @@ export function ProblemSelectorSection() {
             darkSurface
             active
             hoverLift={false}
-            className="lg:col-span-5"
-            innerClassName="flex flex-col justify-between p-6 text-white sm:p-7"
+            className="min-w-0 lg:col-span-5"
+            innerClassName="flex flex-col justify-between p-5 text-white sm:p-7"
           >
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-blue-100">
@@ -310,7 +317,7 @@ export function ProblemSelectorSection() {
                   size="md"
                   className="w-full border-white/30 text-white hover:border-white/60 hover:bg-white/10"
                 >
-                  <span className="truncate">{ps.bookCta}</span>
+                  <span>{ps.bookCta}</span>
                   <ArrowRight
                     className="h-3.5 w-3.5 shrink-0 transition-transform group-hover/btn:translate-x-0.5"
                     aria-hidden="true"

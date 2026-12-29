@@ -17,43 +17,48 @@ export const BUSINESS_CONFIG = {
   usingPlaceholderContacts: true,
 
   contact: {
-    /** Display phone number (PLACEHOLDER — replace with actual phone number) */
-    phoneDisplay: "+91 00000 00000",
-    /** E.164 href format for tel: links (PLACEHOLDER — replace with actual number) */
-    phoneHref: "+910000000000",
+    phoneDisplay: "+91 72004 58846",
+    /** E.164 href format for tel: links */
+    phoneHref: "+917200458846",
 
-    /** Display WhatsApp number (PLACEHOLDER — replace with actual WhatsApp number) */
-    whatsappDisplay: "+91 00000 00000",
-    /** Digits only with country code for https://wa.me/<number> (PLACEHOLDER) */
-    whatsappNumber: "910000000000",
+    whatsappDisplay: "+91 72004 58846",
+    /** Digits only with country code for https://wa.me/<number> */
+    whatsappNumber: "917200458846",
 
     /** Business email (PLACEHOLDER — replace with actual email address) */
     email: "service@rpsappliances.example",
   },
 
   address: {
-    /** Full placeholder address — replace with verified street address */
-    streetAddress: "[Street Address / Door No.]",
-    locality: "[City / Locality]",
+    streetAddress: "45/34, New Trichy Branch Road 1",
+    locality: "Linemedu, Salem",
     region: "Tamil Nadu",
-    postalCode: "[000000]",
+    postalCode: "636006",
     country: "IN",
-    displayEn: "[Street Address / Locality, City, Tamil Nadu — Replace before launch]",
-    displayTa: "[முகவரி / பகுதி, நகரம், தமிழ்நாடு — வெளியீட்டிற்கு முன் மாற்றவும்]",
+    displayEn: "45/34, New Trichy Branch Road 1, Linemedu, Salem - 636006",
+    displayTa: "45/34, புது திருச்சி கிளை ரோடு 1, லைன்மேடு, சேலம் - 636006",
   },
 
   serviceAreas: {
     en: [
-      "[Primary Service City]",
-      "[Nearby Area 1]",
-      "[Nearby Area 2]",
-      "[Nearby Area 3]",
+      "Salem",
+      "Namakkal",
+      "Erode",
+      "Dharmapuri",
+      "Krishnagiri",
+      "Kallakurichi",
+      "Karur",
+      "Tiruppur",
     ],
     ta: [
-      "[முதன்மை சேவை நகரம்]",
-      "[அருகிலுள்ள பகுதி 1]",
-      "[அருகிலுள்ள பகுதி 2]",
-      "[அருகிலுள்ள பகுதி 3]",
+      "சேலம்",
+      "நாமக்கல்",
+      "ஈரோடு",
+      "தர்மபுரி",
+      "கிருஷ்ணகிரி",
+      "கள்ளக்குறிச்சி",
+      "கரூர்",
+      "திருப்பூர்",
     ],
   },
 
@@ -68,18 +73,17 @@ export const BUSINESS_CONFIG = {
           "Thursday",
           "Friday",
           "Saturday",
+          "Sunday",
         ],
-        opens: "09:00",
-        closes: "20:00",
+        opens: "00:00",
+        closes: "23:59",
       },
     ],
     en: [
-      { day: "Monday – Saturday", time: "[09:00 AM – 08:00 PM]" },
-      { day: "Sunday", time: "[By Appointment / Confirm Hours]" },
+      { day: "24×7 Service Available", time: "Monday – Sunday" },
     ],
     ta: [
-      { day: "திங்கள் – சனி", time: "[காலை 09:00 – இரவு 08:00]" },
-      { day: "ஞாயிறு", time: "[முன்பதிவின் பேரில் / நேரத்தை உறுதிசெய்யவும்]" },
+      { day: "24×7 சேவை கிடைக்கும்", time: "திங்கள் – ஞாயிறு" },
     ],
   },
 

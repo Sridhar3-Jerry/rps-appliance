@@ -107,7 +107,7 @@ export function ServicesDetailSection() {
         bottomSlot={
           <nav
             aria-label={t.servicesPage.quickNavLabel}
-            className="flex flex-wrap gap-2.5 pt-2"
+            className="no-scrollbar -mx-4 flex flex-nowrap gap-2 overflow-x-auto px-4 pt-2 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 sm:gap-2.5"
           >
             {t.servicesPage.sections.map((section) => {
               const { icon: Icon, anim } = APPLIANCE_META[section.id];
@@ -115,7 +115,7 @@ export function ServicesDetailSection() {
                 <a
                   key={section.id}
                   href={`#${section.id}`}
-                  className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2 text-xs font-bold text-[var(--text-primary)] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] sm:text-sm"
+                  className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2 text-xs font-bold whitespace-nowrap text-[var(--text-primary)] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] sm:text-sm"
                 >
                   <AnimatedIcon
                     variant={anim}
@@ -151,7 +151,7 @@ export function ServicesDetailSection() {
             }`}
           >
             <Container>
-              <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+              <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
                 <motion.div
                   initial={{ opacity: 0, x: isAlt ? 20 : -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
@@ -190,7 +190,7 @@ export function ServicesDetailSection() {
                   <SpotlightCard
                     radius="1.5rem"
                     hoverLift={false}
-                    innerClassName="p-6"
+                    innerClassName="p-5 sm:p-6"
                   >
                     <div className="flex items-center gap-2.5">
                       <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--brand-primary-soft)] text-[var(--brand-primary)]">
@@ -295,7 +295,7 @@ export function ServicesDetailSection() {
                               size="sm"
                               className="flex-1 justify-between"
                             >
-                              <span className="truncate">{offering.cta}</span>
+                              <span>{offering.cta}</span>
                               <ArrowRight
                                 className="h-3.5 w-3.5 shrink-0 transition-transform group-hover/btn:translate-x-0.5"
                                 aria-hidden="true"
@@ -313,7 +313,7 @@ export function ServicesDetailSection() {
                                 )
                               }
                               aria-label={`${t.servicesPage.whatsappServiceCta}: ${offering.title}`}
-                              className="btn-cta-sheen inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--whatsapp-accessible)] text-white shadow-xs transition-all hover:bg-[var(--whatsapp-accessible-hover)] hover:-translate-y-0.5 active:scale-95"
+                              className="btn-cta-sheen inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--whatsapp-accessible)] text-white shadow-xs transition-all hover:bg-[var(--whatsapp-accessible-hover)] hover:-translate-y-0.5 active:scale-95"
                             >
                               <WhatsAppIcon className="h-4 w-4" />
                             </a>

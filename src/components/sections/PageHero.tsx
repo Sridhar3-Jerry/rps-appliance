@@ -68,7 +68,7 @@ export function PageHero({
     <section
       ref={ref}
       className={cn(
-        "bg-cooling-grid relative overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] py-10 sm:py-14 lg:py-18",
+        "bg-cooling-grid relative overflow-hidden border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] py-8 sm:py-14 lg:py-18",
         className
       )}
     >
@@ -79,7 +79,7 @@ export function PageHero({
       <AirflowBackground subtle />
 
       <Container className="relative">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-7 sm:gap-8 lg:grid-cols-12 lg:gap-12">
           <motion.div
             initial="hidden"
             animate="visible"
@@ -87,7 +87,7 @@ export function PageHero({
               hidden: {},
               visible: { transition: { staggerChildren: 0.06 } },
             }}
-            className="flex flex-col gap-4 lg:col-span-6"
+            className="flex min-w-0 flex-col gap-4 lg:col-span-6"
           >
             <motion.span
               variants={heroTextItem}
@@ -117,7 +117,7 @@ export function PageHero({
             {actions && (
               <motion.div
                 variants={heroTextItem}
-                className="flex flex-wrap items-center gap-3 pt-2"
+                className="flex flex-col gap-2.5 pt-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 [&>a]:w-full sm:[&>a]:w-auto"
               >
                 {actions}
               </motion.div>
@@ -169,7 +169,7 @@ export function PageHero({
               <FloatingBadge
                 offsetY={5}
                 duration={5.8}
-                className="mt-4 sm:absolute sm:bottom-5 sm:left-5 sm:mt-0 sm:max-w-[260px]"
+                className="mt-3 sm:absolute sm:bottom-5 sm:left-5 sm:mt-0 sm:max-w-[260px]"
               >
                 <div className="glass-surface flex items-center gap-3 rounded-2xl px-4 py-3 shadow-[var(--shadow-elevated)]">
                   {badgeIcon && (

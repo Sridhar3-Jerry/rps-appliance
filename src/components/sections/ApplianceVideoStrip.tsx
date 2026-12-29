@@ -56,7 +56,9 @@ export function ApplianceVideoStrip({ appliance }: ApplianceVideoStripProps) {
           {landscape.length > 0 && (
             <div
               className={`grid gap-3 ${
-                landscape.length === 1 ? "grid-cols-1" : "grid-cols-2"
+                landscape.length === 1
+                  ? "grid-cols-1"
+                  : "grid-cols-1 min-[400px]:grid-cols-2"
               }`}
             >
               {landscape.map((video, idx) => (

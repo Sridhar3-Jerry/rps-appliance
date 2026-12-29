@@ -97,7 +97,7 @@ export function ServiceCardsSection() {
                     </span>
                   </div>
 
-                  <div className="flex flex-col justify-center p-6 sm:p-8 lg:col-span-6 lg:p-10">
+                  <div className="flex min-w-0 flex-col justify-center p-5 sm:p-8 lg:col-span-6 lg:p-10">
                     <div className="flex items-center gap-3">
                       <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--brand-primary-soft)] text-[var(--brand-primary)] shadow-xs">
                         <AnimatedIcon variant={anim} glow>
@@ -143,7 +143,7 @@ export function ServiceCardsSection() {
                       </div>
                     </div>
 
-                    <div className="mt-7 flex flex-wrap gap-2.5">
+                    <div className="mt-6 grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 sm:mt-7 sm:flex sm:flex-wrap">
                       <ShineButtonLink
                         href={`/contact?appliance=${featured.key}`}
                         variant="primary"
@@ -154,10 +154,11 @@ export function ServiceCardsSection() {
                             appliance: featured.key,
                           })
                         }
+                        className="w-full sm:w-auto"
                       >
                         <span>{featured.cta}</span>
                         <ArrowRight
-                          className="h-4 w-4 transition-transform group-hover/btn:translate-x-1"
+                          className="h-4 w-4 shrink-0 transition-transform group-hover/btn:translate-x-1"
                           aria-hidden="true"
                         />
                       </ShineButtonLink>
@@ -169,14 +170,16 @@ export function ServiceCardsSection() {
                         onClick={() =>
                           trackWhatsAppClick("home_service_card", featured.key)
                         }
+                        className="w-full sm:w-auto"
                       >
-                        <WhatsAppIcon className="h-4 w-4" />
+                        <WhatsAppIcon className="h-4 w-4 shrink-0" />
                         <span>{t.home.services.whatsappCta}</span>
                       </ButtonLink>
                       <ButtonLink
                         href={`/services#${featured.key}`}
                         variant="outline"
                         size="md"
+                        className="col-span-full w-full sm:col-auto sm:w-auto"
                       >
                         <span>{t.common.learnMore}</span>
                       </ButtonLink>
@@ -224,7 +227,7 @@ export function ServiceCardsSection() {
                     </span>
                   </div>
 
-                  <div className="flex flex-1 flex-col p-6 sm:p-7">
+                  <div className="flex min-w-0 flex-1 flex-col p-5 sm:p-7">
                     <div className="flex items-center gap-3">
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary-soft)] text-[var(--brand-primary)]">
                         <AnimatedIcon variant={anim} glow>
@@ -265,7 +268,7 @@ export function ServiceCardsSection() {
                       ))}
                     </div>
 
-                    <div className="mt-auto flex flex-wrap gap-2.5 pt-6">
+                    <div className="mt-auto grid grid-cols-1 gap-2.5 pt-6 min-[420px]:grid-cols-2 sm:flex sm:flex-wrap">
                       <ShineButtonLink
                         href={`/contact?appliance=${service.key}`}
                         variant="primary"
@@ -276,11 +279,11 @@ export function ServiceCardsSection() {
                             appliance: service.key,
                           })
                         }
-                        className="flex-1"
+                        className="w-full sm:flex-1"
                       >
                         <span>{service.cta}</span>
                         <ArrowRight
-                          className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-1"
+                          className="h-3.5 w-3.5 shrink-0 transition-transform group-hover/btn:translate-x-1"
                           aria-hidden="true"
                         />
                       </ShineButtonLink>
@@ -292,15 +295,16 @@ export function ServiceCardsSection() {
                         onClick={() =>
                           trackWhatsAppClick("home_service_card", service.key)
                         }
+                        className="w-full sm:w-auto"
                       >
-                        <WhatsAppIcon className="h-4 w-4" />
+                        <WhatsAppIcon className="h-4 w-4 shrink-0" />
                         <span>{t.common.whatsappUs}</span>
                       </ButtonLink>
                       <ButtonLink
                         href={`/services#${service.key}`}
                         variant="outline"
                         size="sm"
-                        className="w-full sm:w-auto"
+                        className="col-span-full w-full sm:col-auto sm:w-auto"
                       >
                         <span>{t.common.learnMore}</span>
                       </ButtonLink>

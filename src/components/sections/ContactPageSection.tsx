@@ -113,7 +113,7 @@ export function ContactPageSection() {
               <SpotlightCard
                 radius="1.75rem"
                 hoverLift={false}
-                innerClassName="bg-[var(--bg-subtle)] p-6 sm:p-8"
+                innerClassName="bg-[var(--bg-subtle)] p-5 sm:p-8"
               >
                 <h2 className="fluid-h3 font-extrabold text-[var(--text-primary)]">
                   {t.contactPage.info.title}
@@ -136,7 +136,7 @@ export function ContactPageSection() {
                       <a
                         href={telHref}
                         onClick={() => trackPhoneClick("contact_card")}
-                        className="mt-0.5 block text-base font-bold text-[var(--text-primary)] hover:text-[var(--brand-primary)]"
+                        className="mt-0.5 inline-flex min-h-9 items-center text-base font-bold text-[var(--text-primary)] hover:text-[var(--brand-primary)] sm:min-h-0"
                       >
                         {BUSINESS_CONFIG.contact.phoneDisplay}
                       </a>
@@ -158,7 +158,7 @@ export function ContactPageSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackWhatsAppClick("contact_card")}
-                        className="mt-0.5 block text-base font-bold text-[var(--text-primary)] hover:text-[#179b47]"
+                        className="mt-0.5 inline-flex min-h-9 items-center text-base font-bold text-[var(--text-primary)] hover:text-[#179b47] sm:min-h-0"
                       >
                         {BUSINESS_CONFIG.contact.whatsappDisplay}
                       </a>
@@ -227,7 +227,7 @@ export function ContactPageSection() {
                   </div>
                 </div>
 
-                <div className="mt-6 flex flex-col gap-2.5 sm:flex-row">
+                <div className="mt-6 flex flex-col gap-2.5 min-[400px]:flex-row">
                   <ShineButtonLink
                     href={telHref}
                     variant="primary"

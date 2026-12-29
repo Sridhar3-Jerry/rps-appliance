@@ -32,7 +32,7 @@ export function ProcessSection() {
           align="center"
         />
 
-        <div className="relative mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <div className="relative mt-10 grid grid-cols-1 gap-4 min-[480px]:grid-cols-2 sm:mt-12 sm:gap-5 lg:grid-cols-4 lg:gap-6">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute top-7 right-16 left-16 hidden h-[2px] overflow-hidden rounded-full bg-[var(--border-subtle)] lg:block"
@@ -54,7 +54,7 @@ export function ProcessSection() {
                 key={step.step}
                 delay={index * 0.08}
                 radius="1.5rem"
-                innerClassName="group flex h-full flex-col items-start p-6"
+                innerClassName="group flex h-full flex-col items-start p-5 sm:p-6"
               >
                 <div className="flex w-full items-center justify-between gap-3">
                   <span className="relative z-10 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--brand-primary)] text-white shadow-[0_8px_18px_-8px_rgba(13,82,199,0.55)]">

@@ -159,7 +159,7 @@ export function AboutPageSection() {
           />
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-            <AnimatedCard radius="1.75rem" innerClassName="p-7 sm:p-9">
+            <AnimatedCard radius="1.75rem" innerClassName="p-5 sm:p-9">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--brand-primary-soft)] text-[var(--brand-primary)]">
                 <AnimatedIcon variant="star" glow>
                   <Target className="h-6 w-6" aria-hidden="true" />
@@ -178,7 +178,7 @@ export function AboutPageSection() {
               active
               delay={0.08}
               radius="1.75rem"
-              innerClassName="p-7 text-white sm:p-9"
+              innerClassName="p-5 text-white sm:p-9"
             >
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 text-sky-200">
                 <AnimatedIcon variant="shield" glow>
@@ -211,7 +211,7 @@ export function AboutPageSection() {
                 key={pillar.title}
                 delay={idx * 0.06}
                 radius="1.5rem"
-                innerClassName="flex h-full flex-col p-6"
+                innerClassName="flex h-full flex-col p-5 sm:p-6"
               >
                 <span className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--brand-primary-soft)] text-xs font-extrabold text-[var(--brand-primary)]">
                   0{idx + 1}
@@ -230,7 +230,7 @@ export function AboutPageSection() {
             radius="1.75rem"
             hoverLift={false}
             className="mt-10"
-            innerClassName="flex flex-col gap-5 bg-[var(--bg-subtle)] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between"
+            innerClassName="flex flex-col gap-5 bg-[var(--bg-subtle)] p-5 sm:p-8 lg:flex-row lg:items-center lg:justify-between"
           >
             <div className="flex items-start gap-3.5">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[var(--brand-primary-soft)] text-[var(--brand-primary)]">

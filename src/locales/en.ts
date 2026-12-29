@@ -3,26 +3,26 @@ import type { TranslationDictionary } from "@/types";
 export const en: TranslationDictionary = {
   meta: {
     siteName: "RPS Appliances",
-    siteTagline: "AC, Refrigerator & Washing Machine Service & Repair",
+    siteTagline: "AC, Refrigerator & Washing Machine Service in Salem",
     home: {
-      title: "RPS Appliances | AC, Refrigerator & Washing Machine Repair Service",
+      title: "RPS Appliances Salem | 24×7 AC, Fridge & Washing Machine Service",
       description:
-        "Professional doorstep AC, refrigerator, and washing machine repair, installation, and maintenance services from RPS Appliances. Call or chat on WhatsApp to book.",
+        "24×7 doorstep AC, refrigerator, and washing machine repair, installation & gas refill service in Linemedu, Salem. Call or WhatsApp +91 72004 58846.",
     },
     services: {
-      title: "AC, Refrigerator & Washing Machine Services | RPS Appliances",
+      title: "AC, Fridge & Washing Machine Services in Salem | RPS Appliances",
       description:
-        "Explore AC service, repair, installation and gas refill, refrigerator cooling and compressor repair, and washing machine drainage and repair services.",
+        "Expert AC jet wash, gas refill, installation, refrigerator cooling & compressor repair, and washing machine drainage service in Salem. 24×7 support.",
     },
     about: {
-      title: "About Us | RPS Appliances",
+      title: "About RPS Appliances | Trusted Appliance Repair in Salem",
       description:
-        "Learn about RPS Appliances, our mission, vision, and commitment to clear communication, careful diagnosis, and reliable doorstep appliance care.",
+        "Learn about RPS Appliances in Linemedu, Salem — our mission, clear diagnosis process, and commitment to reliable AC, fridge & washing machine care.",
     },
     contact: {
-      title: "Contact & Book Service | RPS Appliances",
+      title: "Contact RPS Appliances Salem | Book 24×7 Appliance Service",
       description:
-        "Book your AC, refrigerator, or washing machine service today. Tell us your appliance problem on WhatsApp or call RPS Appliances directly.",
+        "Book 24×7 AC, refrigerator, or washing machine service in Salem. Visit 45/34 New Trichy Branch Road 1, Linemedu, or call/WhatsApp +91 72004 58846.",
     },
   },
   common: {
@@ -772,8 +772,7 @@ export const en: TranslationDictionary = {
       callCta: "Call Now",
       whatsappCta: "Chat on WhatsApp",
       hoursList: [
-        { day: "Monday – Saturday", time: "[09:00 AM – 08:00 PM]" },
-        { day: "Sunday", time: "[By Appointment / Confirm Hours]" },
+        { day: "24×7 Service Available", time: "Monday – Sunday" },
       ],
       serviceAreasNote:
         "Replace placeholder address, phone number, hours, and service localities in src/config/business.ts with verified business details.",
@@ -797,7 +796,7 @@ export const en: TranslationDictionary = {
     mobileCallLabel: "Call Now",
     mobileWhatsappLabel: "WhatsApp",
     whatsappDefaultMessage:
-      "Hello RPS Appliances, I would like to enquire about home appliance service and repair.",
+      "Hello RPS Appliances, I would like to enquire about home AC, refrigerator, washing machine services.",
     whatsappApplianceMessage: {
       ac: "Hello RPS Appliances, I would like to enquire about AC service and repair.",
       refrigerator:

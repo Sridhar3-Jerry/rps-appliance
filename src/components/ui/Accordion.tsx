@@ -28,7 +28,7 @@ export function Accordion({ items }: AccordionProps) {
             radius="1rem"
             active={isOpen}
             hoverLift={false}
-            innerClassName="px-5 sm:px-6"
+            innerClassName="px-4 sm:px-6"
           >
             <h3>
               <button
@@ -37,7 +37,7 @@ export function Accordion({ items }: AccordionProps) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => setOpenId(isOpen ? null : item.id)}
-                className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left text-[0.98rem] font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--brand-primary)] sm:text-[1.05rem]"
+                className="flex w-full cursor-pointer items-center justify-between gap-3 py-4 text-left text-[0.95rem] font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--brand-primary)] sm:gap-4 sm:py-5 sm:text-[1.05rem]"
               >
                 <span className="text-pretty">{item.question}</span>
                 <motion.span

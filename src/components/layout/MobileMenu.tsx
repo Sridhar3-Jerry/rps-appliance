@@ -50,7 +50,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
     <AnimatePresence>
       {open && (
         <div
-          className="fixed inset-0 z-50 lg:hidden"
+          className="fixed inset-0 z-[70] lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label={t.common.brandName}
@@ -69,30 +69,35 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.32, ease: MOTION_EASE }}
-            className="fixed inset-y-0 right-0 flex w-full max-w-[340px] flex-col border-l border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-2xl"
+            className="fixed inset-y-0 right-0 flex h-[100dvh] w-[min(88vw,340px)] flex-col border-l border-[var(--border-subtle)] bg-[var(--bg-card)] shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-5 py-4">
+            <div className="pt-safe flex items-center justify-between border-b border-[var(--border-subtle)] px-5 pb-4">
               <Link
                 href="/"
                 onClick={onClose}
-                className="flex min-w-0 items-center gap-2.5"
+                aria-label={t.common.brandName}
+                className="flex min-w-0 items-center focus-visible:rounded-xl"
               >
-                <BrandMark className="h-8 w-8 rounded-lg" />
-                <span className="truncate text-base font-extrabold tracking-tight text-[var(--text-primary)]">
-                  {t.common.brandName}
-                </span>
+                <BrandMark
+                  variant="mark"
+                  alt={t.common.brandName}
+                  className="h-10 sm:h-11"
+                />
               </Link>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label={t.common.closeMenu}
-                className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)]"
+                className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)]"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
-            <nav className="flex-1 overflow-y-auto px-4 py-5" aria-label="Mobile">
+            <nav
+              className="flex-1 overflow-y-auto overscroll-contain px-4 py-5"
+              aria-label="Mobile"
+            >
               <ul className="flex flex-col gap-1.5">
                 {NAV_ITEMS.map((item, idx) => {
                   const isActive =
@@ -149,7 +154,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
               </div>
             </nav>
 
-            <div className="pb-safe flex flex-col gap-2.5 border-t border-[var(--border-subtle)] p-4">
+            <div className="pb-safe flex flex-col gap-2.5 border-t border-[var(--border-subtle)] px-4 pt-4">
               <ButtonLink
                 href={whatsappUrl}
                 external

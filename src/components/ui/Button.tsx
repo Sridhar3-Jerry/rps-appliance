@@ -30,9 +30,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  sm: "min-h-9 px-3.5 py-2 text-xs sm:text-sm gap-1.5",
-  md: "min-h-11 px-5 py-2.5 text-sm gap-2",
-  lg: "min-h-12 px-6 py-3 text-sm sm:text-[0.975rem] gap-2.5",
+  sm: "min-h-10 sm:min-h-9 px-3.5 py-2 text-xs sm:text-sm gap-1.5",
+  md: "min-h-11 px-4 sm:px-5 py-2.5 text-sm gap-2",
+  lg: "min-h-12 px-5 sm:px-6 py-3 text-sm sm:text-[0.975rem] gap-2 sm:gap-2.5",
 };
 
 export function buttonClasses(
@@ -42,7 +42,7 @@ export function buttonClasses(
   ambientShine = false
 ): string {
   return cn(
-    "group/btn inline-flex items-center justify-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)] disabled:pointer-events-none disabled:opacity-60 cursor-pointer select-none",
+    "group/btn inline-flex items-center justify-center rounded-xl font-semibold text-center leading-snug whitespace-normal sm:whitespace-nowrap transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)] disabled:pointer-events-none disabled:opacity-60 cursor-pointer select-none",
     VARIANT_CLASSES[variant],
     SIZE_CLASSES[size],
     ambientShine && "btn-cta-ambient",

@@ -102,14 +102,14 @@ export function VideoLightboxModal({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
             onClick={onClose}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#040a14]/88 p-3 backdrop-blur-md sm:p-6"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#040a14]/88 px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:p-6"
           >
             {/* Close button */}
             <button
               type="button"
               onClick={onClose}
               aria-label={t.videos.closeAria}
-              className="fixed top-4 right-4 z-[110] inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#091830] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="fixed top-[max(0.875rem,env(safe-area-inset-top))] right-[max(0.875rem,env(safe-area-inset-right))] z-[110] inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/25 bg-black/65 text-white backdrop-blur-sm transition-colors hover:bg-white hover:text-[#091830] focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -122,7 +122,7 @@ export function VideoLightboxModal({
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ duration: 0.26, ease: MOTION_EASE }}
               onClick={(event) => event.stopPropagation()}
-              className={`relative max-h-[92vh] w-full overflow-y-auto rounded-3xl border border-white/15 bg-[var(--bg-card)] shadow-[0_28px_80px_-20px_rgba(0,0,0,0.8)] ${
+              className={`relative max-h-[90dvh] w-full overflow-y-auto overscroll-contain rounded-3xl border border-white/15 bg-[var(--bg-card)] shadow-[0_28px_80px_-20px_rgba(0,0,0,0.8)] ${
                 isPortrait
                   ? "max-w-3xl grid grid-cols-1 md:grid-cols-12"
                   : "max-w-4xl flex flex-col"
@@ -145,8 +145,8 @@ export function VideoLightboxModal({
                   playsInline
                   className={`w-full object-contain ${
                     isPortrait
-                      ? "max-h-[60vh] aspect-[9/16] md:max-h-[82vh]"
-                      : "max-h-[62vh] aspect-video"
+                      ? "max-h-[48dvh] aspect-[9/16] md:max-h-[82dvh]"
+                      : "max-h-[52dvh] aspect-video sm:max-h-[62dvh]"
                   }`}
                 />
               </div>
@@ -183,7 +183,7 @@ export function VideoLightboxModal({
                 </div>
 
                 <div className="flex flex-col gap-4 border-t border-[var(--border-subtle)] pt-5">
-                  <div className="flex flex-wrap gap-2.5">
+                  <div className="flex flex-col gap-2.5 min-[420px]:flex-row min-[420px]:flex-wrap">
                     <ShineButtonLink
                       href={`/contact?appliance=${activeVideo.appliance}&serviceType=${activeVideo.serviceType}`}
                       variant="primary"
@@ -196,10 +196,10 @@ export function VideoLightboxModal({
                         });
                         onClose();
                       }}
-                      className="flex-1 sm:flex-none"
+                      className="w-full min-[420px]:flex-1 sm:flex-none"
                     >
                       <span>{t.videos.bookSimilarCta}</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                     </ShineButtonLink>
                     <ButtonLink
                       href={waUrl}
@@ -213,9 +213,9 @@ export function VideoLightboxModal({
                           activeVideo.serviceType
                         )
                       }
-                      className="flex-1 sm:flex-none"
+                      className="w-full min-[420px]:flex-1 sm:flex-none"
                     >
-                      <WhatsAppIcon className="h-4 w-4" />
+                      <WhatsAppIcon className="h-4 w-4 shrink-0" />
                       <span>{t.videos.whatsappCta}</span>
                     </ButtonLink>
                   </div>
@@ -226,7 +226,7 @@ export function VideoLightboxModal({
                         type="button"
                         onClick={goPrev}
                         aria-label={t.videos.prevAria}
-                        className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2 text-xs font-bold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]"
+                        className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2 text-xs font-bold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]"
                       >
                         <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                         <span>{t.videos.prevAria}</span>
@@ -235,7 +235,7 @@ export function VideoLightboxModal({
                         type="button"
                         onClick={goNext}
                         aria-label={t.videos.nextAria}
-                        className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2 text-xs font-bold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]"
+                        className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3.5 py-2 text-xs font-bold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)]"
                       >
                         <span>{t.videos.nextAria}</span>
                         <ChevronRight className="h-4 w-4" aria-hidden="true" />

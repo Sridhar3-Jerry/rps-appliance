@@ -81,7 +81,7 @@ export function ServiceVideosSection({
             <div
               role="tablist"
               aria-label={t.videos.title}
-              className="flex flex-wrap gap-2"
+              className="no-scrollbar -mx-4 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
             >
               {FILTER_OPTIONS.map((filter) => {
                 const isActive = activeFilter === filter;
@@ -92,7 +92,7 @@ export function ServiceVideosSection({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveFilter(filter)}
-                    className={`relative rounded-full px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
+                    className={`relative min-h-10 shrink-0 cursor-pointer rounded-full px-4 py-2 text-xs font-bold whitespace-nowrap transition-colors sm:text-sm ${
                       isActive
                         ? "text-white"
                         : "border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:border-[var(--brand-primary)]/40 hover:text-[var(--brand-primary)]"

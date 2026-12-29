@@ -99,7 +99,7 @@ export function GoogleReviewCarousel({ reviews }: GoogleReviewCarouselProps) {
               else if (info.offset.x > 55) shiftBy(-1);
             }}
             className={cn(
-              "grid gap-5 sm:gap-6",
+              "grid touch-pan-y gap-5 sm:gap-6",
               visibleCount === 3
                 ? "grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
                 : visibleCount === 2
@@ -116,7 +116,7 @@ export function GoogleReviewCarousel({ reviews }: GoogleReviewCarouselProps) {
 
       {canSlide && (
         <div className="mt-7 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-1.5" role="tablist">
+          <div className="flex flex-wrap items-center gap-0.5" role="tablist">
             {reviews.map((item, idx) => (
               <button
                 key={item.id}
@@ -131,22 +131,26 @@ export function GoogleReviewCarousel({ reviews }: GoogleReviewCarouselProps) {
                   setDirection(idx > startIndex ? 1 : -1);
                   setStartIndex(idx);
                 }}
-                className={cn(
-                  "h-2 cursor-pointer rounded-full transition-all duration-300",
-                  idx === startIndex
-                    ? "w-7 bg-[var(--brand-primary)]"
-                    : "w-2 bg-[var(--border-strong)] hover:bg-[var(--brand-primary)]/60"
-                )}
-              />
+                className="group inline-flex min-h-9 cursor-pointer items-center justify-center px-1"
+              >
+                <span
+                  className={cn(
+                    "block h-2 rounded-full transition-all duration-300",
+                    idx === startIndex
+                      ? "w-7 bg-[var(--brand-primary)]"
+                      : "w-2 bg-[var(--border-strong)] group-hover:bg-[var(--brand-primary)]/60"
+                  )}
+                />
+              </button>
             ))}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => shiftBy(-1)}
               aria-label={t.home.reviews.prevReviewAria}
-              className="group inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] shadow-xs transition-all hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] active:scale-95"
+              className="group inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] shadow-xs transition-all hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] active:scale-95"
             >
               <ChevronLeft
                 className="h-4 w-4 transition-transform group-hover:-translate-x-0.5"
@@ -157,7 +161,7 @@ export function GoogleReviewCarousel({ reviews }: GoogleReviewCarouselProps) {
               type="button"
               onClick={() => shiftBy(1)}
               aria-label={t.home.reviews.nextReviewAria}
-              className="group inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] shadow-xs transition-all hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] active:scale-95"
+              className="group inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--text-primary)] shadow-xs transition-all hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] active:scale-95"
             >
               <ChevronRight
                 className="h-4 w-4 transition-transform group-hover:translate-x-0.5"

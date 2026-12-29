@@ -24,7 +24,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
-      <Container className="py-12 pb-36 pr-18 sm:py-16 sm:pr-20 sm:pb-24 lg:pr-10">
+      <Container className="py-10 pb-[max(9.5rem,calc(8rem+env(safe-area-inset-bottom)))] sm:py-16 sm:pb-24">
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -35,17 +35,14 @@ export function Footer() {
           <motion.div variants={staggerItem} className="lg:col-span-4">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 text-[var(--text-primary)]"
+              aria-label={t.common.brandName}
+              className="inline-flex items-center focus-visible:rounded-xl"
             >
-              <BrandMark />
-              <div className="flex flex-col leading-tight">
-                <span className="text-lg font-extrabold tracking-tight">
-                  {t.common.brandName}
-                </span>
-                <span className="text-xs font-medium text-[var(--text-muted)]">
-                  {t.common.brandTagline}
-                </span>
-              </div>
+              <BrandMark
+                variant="full"
+                alt={t.common.brandName}
+                className="h-13 sm:h-14"
+              />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed">
               {t.footer.description}
@@ -61,12 +58,12 @@ export function Footer() {
             <h3 className="text-sm font-bold text-[var(--text-primary)]">
               {t.footer.quickLinksTitle}
             </h3>
-            <ul className="mt-4 flex flex-col gap-2.5 text-sm">
+            <ul className="mt-3 flex flex-col gap-1 text-sm sm:mt-4 sm:gap-2.5">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="transition-colors hover:text-[var(--brand-primary)]"
+                    className="inline-flex min-h-9 items-center transition-colors hover:text-[var(--brand-primary)] sm:min-h-0"
                   >
                     {t.nav[item.key]}
                   </Link>
@@ -79,11 +76,11 @@ export function Footer() {
             <h3 className="text-sm font-bold text-[var(--text-primary)]">
               {t.footer.servicesTitle}
             </h3>
-            <ul className="mt-4 flex flex-col gap-2.5 text-sm">
+            <ul className="mt-3 flex flex-col gap-1 text-sm sm:mt-4 sm:gap-2.5">
               <li>
                 <Link
                   href="/services#ac"
-                  className="transition-colors hover:text-[var(--brand-primary)]"
+                  className="inline-flex min-h-9 items-center transition-colors hover:text-[var(--brand-primary)] sm:min-h-0"
                 >
                   {t.footer.acService}
                 </Link>
@@ -91,7 +88,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/services#refrigerator"
-                  className="transition-colors hover:text-[var(--brand-primary)]"
+                  className="inline-flex min-h-9 items-center transition-colors hover:text-[var(--brand-primary)] sm:min-h-0"
                 >
                   {t.footer.fridgeService}
                 </Link>
@@ -99,7 +96,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/services#washing-machine"
-                  className="transition-colors hover:text-[var(--brand-primary)]"
+                  className="inline-flex min-h-9 items-center transition-colors hover:text-[var(--brand-primary)] sm:min-h-0"
                 >
                   {t.footer.washerService}
                 </Link>
@@ -157,7 +154,7 @@ export function Footer() {
           </motion.div>
         </motion.div>
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-6 text-xs text-[var(--text-muted)] md:flex-row md:items-center md:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-6 pr-16 text-xs text-[var(--text-muted)] sm:pr-20 md:flex-row md:items-center md:justify-between lg:pr-0">
           <p>{t.footer.copyright.replace("{year}", String(year))}</p>
           <p className="max-w-xl md:text-right">{t.footer.disclaimer}</p>
         </div>

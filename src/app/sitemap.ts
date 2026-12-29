@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { BUSINESS_CONFIG } from "@/config/business";
+import { getSiteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = BUSINESS_CONFIG.siteUrl;
+  const baseUrl = getSiteUrl();
   const lastModified = new Date();
 
   return [
@@ -15,6 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: `${baseUrl}/services`,
       lastModified,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/contact`,
+      lastModified,
       changeFrequency: "monthly",
       priority: 0.9,
     },
@@ -23,12 +29,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly",
       priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.9,
     },
   ];
 }

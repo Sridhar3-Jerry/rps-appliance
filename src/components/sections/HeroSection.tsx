@@ -81,8 +81,8 @@ export function HeroSection({ googleReviews = null }: HeroSectionProps) {
       />
       <AirflowBackground />
 
-      <Container className="relative py-10 sm:py-14 lg:py-18 xl:py-20">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      <Container className="relative py-8 sm:py-14 lg:py-18 xl:py-20">
+        <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Content column */}
           <motion.div
             initial="hidden"
@@ -91,7 +91,7 @@ export function HeroSection({ googleReviews = null }: HeroSectionProps) {
               hidden: {},
               visible: { transition: { staggerChildren: 0.055 } },
             }}
-            className="flex flex-col gap-5 lg:col-span-6"
+            className="flex min-w-0 flex-col gap-4 sm:gap-5 lg:col-span-6"
           >
             <motion.span
               variants={heroTextItem}
@@ -124,14 +124,14 @@ export function HeroSection({ googleReviews = null }: HeroSectionProps) {
             {/* Primary conversion CTAs with animated shine & glow */}
             <motion.div
               variants={heroTextItem}
-              className="flex flex-wrap items-center gap-3 pt-1"
+              className="grid grid-cols-1 gap-2.5 pt-1 min-[390px]:grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3"
             >
               <ShineButtonLink
                 href={telHref}
                 variant="primary"
                 size="lg"
                 onClick={() => trackPhoneClick("hero")}
-                className="flex-1 sm:flex-none"
+                className="w-full sm:w-auto"
               >
                 <AnimatedIcon variant="ring">
                   <Phone className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -145,7 +145,7 @@ export function HeroSection({ googleReviews = null }: HeroSectionProps) {
                 variant="whatsapp"
                 size="lg"
                 onClick={() => trackWhatsAppClick("hero")}
-                className="flex-1 sm:flex-none"
+                className="w-full sm:w-auto"
               >
                 <WhatsAppIcon className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover/btn:scale-110" />
                 <span>{t.home.hero.whatsappCta}</span>
@@ -158,7 +158,7 @@ export function HeroSection({ googleReviews = null }: HeroSectionProps) {
                 onClick={() =>
                   trackEvent("cta_click", { location: "hero_book" })
                 }
-                className="w-full bg-[var(--bg-card)]/80 sm:w-auto"
+                className="col-span-full w-full bg-[var(--bg-card)]/80 sm:col-auto sm:w-auto"
               >
                 <span>{t.home.hero.secondaryCta}</span>
                 <ArrowRight
@@ -234,7 +234,7 @@ export function HeroSection({ googleReviews = null }: HeroSectionProps) {
             <FloatingBadge
               offsetY={5}
               duration={6}
-              className="mt-4 sm:absolute sm:bottom-5 sm:left-5 sm:mt-0 sm:max-w-[270px]"
+              className="mt-3 sm:absolute sm:bottom-5 sm:left-5 sm:mt-0 sm:max-w-[270px]"
             >
               <div className="glass-surface glow-border-shell flex items-center gap-3 rounded-2xl px-4 py-3 shadow-[var(--shadow-elevated)] [--card-radius:1rem]">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-white shadow-sm">

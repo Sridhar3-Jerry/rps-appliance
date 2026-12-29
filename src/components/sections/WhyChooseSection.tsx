@@ -59,7 +59,7 @@ export function WhyChooseSection() {
                 darkSurface
                 active
                 radius="1.75rem"
-                innerClassName="relative p-7 text-white"
+                innerClassName="relative p-5 text-white sm:p-7"
               >
                 <div
                   aria-hidden="true"
@@ -96,7 +96,7 @@ export function WhyChooseSection() {
             <SpotlightCard
               radius="1.75rem"
               hoverLift={false}
-              innerClassName="divide-y divide-[var(--border-subtle)] bg-[var(--bg-subtle)]/55 px-6 sm:px-8"
+              innerClassName="divide-y divide-[var(--border-subtle)] bg-[var(--bg-subtle)]/55 px-4 sm:px-8"
             >
               {otherItems.map((item, index) => {
                 const { icon: Icon, anim } = ICON_MAP[item.icon];
@@ -111,7 +111,7 @@ export function WhyChooseSection() {
                       delay: index * 0.06,
                       ease: MOTION_EASE,
                     }}
-                    className="group flex items-start gap-4 py-5 sm:gap-5 sm:py-6"
+                    className="group flex items-start gap-3.5 py-4 sm:gap-5 sm:py-6"
                   >
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] text-[var(--brand-primary)] shadow-xs transition-all duration-300 group-hover:scale-105 group-hover:border-[var(--brand-primary)]/40 group-hover:bg-[var(--brand-primary)] group-hover:text-white">
                       <AnimatedIcon variant={anim}>
@@ -151,7 +151,7 @@ export function WhyChooseSection() {
                   </p>
                 </div>
               </div>
-              <div className="flex flex-wrap gap-1.5 sm:max-w-[260px] sm:justify-end">
+              <div className="flex flex-wrap gap-1.5 sm:max-w-[360px] sm:justify-end">
                 {serviceAreas.map((area) => (
                   <span
                     key={area}

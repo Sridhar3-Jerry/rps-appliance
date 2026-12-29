@@ -1,12 +1,30 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { MOTION_EASE, MOTION_VIEWPORT } from "@/lib/motion";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { SpotlightCard } from "@/components/ui/AnimatedCard";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+
+const logos: Record<(typeof BUSINESS_CONFIG.brandsServiced)[number], string> = {
+  LG: "lg.svg",
+  Samsung: "samsung.svg",
+  Voltas: "voltas.svg",
+  Daikin: "daikin.svg",
+  "Blue Star": "blue-star.svg",
+  Hitachi: "hitachi.png",
+  Carrier: "carrier.png",
+  "O General": "o-general.png",
+  Whirlpool: "whirlpool.svg",
+  IFB: "ifb.svg",
+  Bosch: "bosch.svg",
+  Panasonic: "panasonic.svg",
+  Godrej: "godrej.png",
+  Haier: "haier.png",
+};
 
 export function BrandsSection() {
   const { t } = useLanguage();
@@ -27,7 +45,7 @@ export function BrandsSection() {
             hoverLift={false}
             innerClassName="bg-[var(--bg-subtle)]/65"
           >
-            <div className="grid grid-cols-2 divide-x divide-y divide-[var(--border-subtle)] sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
+            <div className="grid grid-cols-2 gap-px bg-slate-200 lg:grid-cols-7">
               {BUSINESS_CONFIG.brandsServiced.map((brand, index) => (
                 <motion.div
                   key={brand}
@@ -39,9 +57,16 @@ export function BrandsSection() {
                     delay: Math.min(index * 0.025, 0.3),
                     ease: MOTION_EASE,
                   }}
-                  className="flex min-h-[68px] items-center justify-center px-3 py-3 text-center text-sm font-extrabold tracking-tight text-[var(--text-secondary)] transition-colors duration-200 hover:bg-[var(--bg-card)] hover:text-[var(--brand-primary)]"
+                  className="flex min-h-[72px] items-center justify-center bg-white px-4 py-3 transition-colors hover:bg-slate-50 sm:min-h-20"
                 >
-                  {brand}
+                  <Image
+                    src={`/images/brands/${logos[brand]}`}
+                    alt={brand}
+                    width={112}
+                    height={36}
+                    unoptimized
+                    className="h-9 w-full max-w-28 object-contain"
+                  />
                 </motion.div>
               ))}
             </div>

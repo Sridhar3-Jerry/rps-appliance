@@ -32,7 +32,7 @@ export function ContactCtaSection() {
             active
             hoverLift={false}
             radius="2rem"
-            innerClassName="relative px-6 py-10 text-white shadow-[var(--shadow-elevated)] sm:px-10 sm:py-14 lg:px-14 lg:py-16"
+            innerClassName="relative px-5 py-8 text-white shadow-[var(--shadow-elevated)] sm:px-10 sm:py-14 lg:px-14 lg:py-16"
           >
             <div
               aria-hidden="true"
@@ -64,7 +64,7 @@ export function ContactCtaSection() {
                 </p>
               </div>
 
-              <div className="flex flex-col gap-3 sm:flex-row lg:shrink-0 lg:flex-col xl:flex-row">
+              <div className="flex flex-col gap-2.5 sm:flex-row lg:shrink-0 lg:flex-col xl:flex-row [&>a]:w-full sm:[&>a]:w-auto">
                 <ShineButtonLink
                   href="/contact"
                   variant="white"

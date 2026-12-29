@@ -48,7 +48,7 @@ const INITIAL_VALUES: EnquiryFormValues = {
 };
 
 const INPUT_BASE =
-  "w-full rounded-xl border bg-[var(--bg-page)] px-4 py-3 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--brand-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]/20";
+  "w-full min-h-12 scroll-mt-24 rounded-xl border bg-[var(--bg-page)] px-4 py-3 text-base sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--brand-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]/20";
 
 export function EnquiryForm() {
   const { locale, t } = useLanguage();
@@ -195,7 +195,7 @@ export function EnquiryForm() {
     <SpotlightCard
       radius="1.75rem"
       hoverLift={false}
-      innerClassName="p-6 shadow-[var(--shadow-card)] sm:p-8"
+      innerClassName="p-5 shadow-[var(--shadow-card)] sm:p-8"
     >
       <h2 className="fluid-h3 font-extrabold text-[var(--text-primary)]">
         {f.title}
@@ -248,6 +248,7 @@ export function EnquiryForm() {
               name="customerName"
               type="text"
               autoComplete="name"
+              enterKeyHint="next"
               required
               value={values.customerName}
               onChange={(e) => updateField("customerName", e.target.value)}
@@ -287,6 +288,7 @@ export function EnquiryForm() {
               type="tel"
               inputMode="tel"
               autoComplete="tel"
+              enterKeyHint="next"
               required
               value={values.mobileNumber}
               onChange={(e) => updateField("mobileNumber", e.target.value)}
@@ -419,6 +421,7 @@ export function EnquiryForm() {
             name="location"
             type="text"
             autoComplete="street-address"
+            enterKeyHint="next"
             required
             value={values.location}
             onChange={(e) => updateField("location", e.target.value)}
@@ -454,6 +457,7 @@ export function EnquiryForm() {
             id="enquiry-problemDescription"
             name="problemDescription"
             rows={4}
+            enterKeyHint="done"
             required
             value={values.problemDescription}
             onChange={(e) => updateField("problemDescription", e.target.value)}

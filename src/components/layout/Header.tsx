@@ -21,7 +21,7 @@ import { MobileMenu } from "./MobileMenu";
 
 export function Header() {
   const pathname = usePathname();
-  const { t } = useLanguage();
+  const { locale, setLocale, t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -40,26 +40,34 @@ export function Header() {
     <>
       <header
         className={cn(
-          "sticky top-0 z-40 w-full border-b bg-[var(--header-bg)] backdrop-blur-xl transition-all duration-200",
+          "sticky top-0 z-40 w-full border-b bg-[var(--header-bg)] pt-[env(safe-area-inset-top)] backdrop-blur-xl transition-all duration-200",
           scrolled
             ? "border-[var(--border-subtle)] shadow-[0_8px_24px_-18px_rgba(9,24,48,0.28)]"
             : "border-transparent"
         )}
       >
-        <Container className="flex h-[68px] items-center justify-between gap-3 sm:h-[76px]">
+        <Container className="flex h-[64px] items-center justify-between gap-2 sm:h-[76px] sm:gap-3">
           <Link
             href="/"
-            className="group flex min-w-0 shrink-0 items-center gap-2.5 focus-visible:rounded-lg"
+            aria-label={t.common.brandName}
+            className="group flex min-w-0 shrink items-center focus-visible:rounded-xl sm:shrink-0"
           >
-            <BrandMark className="transition-transform duration-300 group-hover:rotate-12" />
-            <div className="flex min-w-0 flex-col leading-tight">
-              <span className="truncate text-[0.98rem] font-extrabold tracking-tight text-[var(--text-primary)] sm:text-[1.08rem]">
-                {t.common.brandName}
-              </span>
-              <span className="hidden truncate text-[0.68rem] font-medium text-[var(--text-muted)] sm:block">
-                {t.common.brandTagline}
-              </span>
-            </div>
+            <span className="inline-flex items-center xl:hidden">
+              <BrandMark
+                variant="mark"
+                priority
+                alt={t.common.brandName}
+                className="h-10 transition-transform duration-200 group-hover:scale-[1.02] sm:h-12"
+              />
+            </span>
+            <span className="hidden items-center xl:inline-flex">
+              <BrandMark
+                variant="full"
+                priority
+                alt={t.common.brandName}
+                className="h-[54px] transition-transform duration-200 group-hover:scale-[1.02]"
+              />
+            </span>
           </Link>
 
           <nav
@@ -114,13 +122,23 @@ export function Header() {
             </div>
 
             <div className="flex items-center gap-1.5 lg:hidden">
+              <button
+                type="button"
+                onClick={() => setLocale(locale === "en" ? "ta" : "en")}
+                aria-label={t.common.languageLabel}
+                title={t.common.languageLabel}
+                lang={locale === "en" ? "ta" : "en"}
+                className="inline-flex h-10 min-w-10 cursor-pointer items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 text-xs font-bold text-[var(--brand-primary)] transition-colors hover:border-[var(--brand-primary)]"
+              >
+                {locale === "en" ? "த" : "EN"}
+              </button>
               <ThemeToggle />
               <button
                 type="button"
                 onClick={() => setMenuOpen((prev) => !prev)}
                 aria-label={menuOpen ? t.common.closeMenu : t.common.toggleMenu}
                 aria-expanded={menuOpen}
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)]"
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-primary)] transition-colors hover:border-[var(--brand-primary)]"
               >
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span

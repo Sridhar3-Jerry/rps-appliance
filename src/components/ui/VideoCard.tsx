@@ -2,7 +2,7 @@
 
 import { Play } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ServiceVideoItem } from "@/config/videos";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { AnimatedCard } from "@/components/ui/AnimatedCard";
@@ -25,10 +25,108 @@ export function VideoCard({
   showDescription = true,
 }: VideoCardProps) {
   const { t } = useLanguage();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const soughtRef = useRef(false);
+  const [inView, setInView] = useState(false);
   const [frameReady, setFrameReady] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const copy = t.videos.items[video.id];
   const isPortrait = video.orientation === "portrait";
+
+  // Start loading the preview frame as soon as the card approaches the viewport
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "320px 0px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // Deterministic seek to previewTime so every card displays its own unique real frame
+  useEffect(() => {
+    if (!inView || videoFailed) return;
+    const el = videoRef.current;
+    if (!el) return;
+
+    soughtRef.current = false;
+
+    const targetTime = () => {
+      const dur = Number.isFinite(el.duration) && el.duration > 0 ? el.duration : null;
+      if (dur === null) return video.previewTime;
+      return Math.min(video.previewTime, Math.max(0.1, dur - 0.15));
+    };
+
+    const seekPreview = () => {
+      if (soughtRef.current) return;
+      soughtRef.current = true;
+      const next = targetTime();
+      if (Math.abs(el.currentTime - next) < 0.08 && el.readyState >= 2) {
+        setFrameReady(true);
+        return;
+      }
+      try {
+        el.currentTime = next;
+      } catch {
+        if (el.readyState >= 2) setFrameReady(true);
+      }
+    };
+
+    const handleSeeked = () => {
+      setFrameReady(true);
+    };
+
+    const handleLoadedData = () => {
+      if (!soughtRef.current && el.readyState >= 1) {
+        seekPreview();
+      } else if (el.readyState >= 2) {
+        setFrameReady(true);
+      }
+    };
+
+    const handleCanPlay = () => {
+      if (soughtRef.current && el.readyState >= 2) {
+        setFrameReady(true);
+      }
+    };
+
+    const handleError = () => {
+      setVideoFailed(true);
+    };
+
+    el.addEventListener("loadedmetadata", seekPreview);
+    el.addEventListener("loadeddata", handleLoadedData);
+    el.addEventListener("canplay", handleCanPlay);
+    el.addEventListener("seeked", handleSeeked);
+    el.addEventListener("error", handleError);
+
+    if (el.readyState >= 1) {
+      seekPreview();
+    }
+
+    return () => {
+      el.removeEventListener("loadedmetadata", seekPreview);
+      el.removeEventListener("loadeddata", handleLoadedData);
+      el.removeEventListener("canplay", handleCanPlay);
+      el.removeEventListener("seeked", handleSeeked);
+      el.removeEventListener("error", handleError);
+    };
+  }, [inView, video.previewTime, video.src, videoFailed]);
 
   return (
     <AnimatedCard
@@ -42,41 +140,49 @@ export function VideoCard({
         type="button"
         onClick={() => onSelect(video)}
         aria-label={`${t.videos.playAria}: ${copy.title}`}
-        className="flex h-full w-full flex-col text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-card)]"
+        className="flex h-full w-full min-w-0 cursor-pointer flex-col text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-card)]"
       >
         <div
-          className={`relative w-full overflow-hidden bg-[#07101f] ${
+          ref={containerRef}
+          className={`relative w-full overflow-hidden bg-gradient-to-br from-[#0b1b36] via-[#07101f] to-[#0f294d] ${
             isPortrait ? "aspect-[9/16]" : "aspect-video"
           }`}
         >
-          {/* Crisp fallback image visible immediately while video metadata loads */}
-          <Image
-            src={video.posterFallback}
-            alt={copy.title}
-            fill
-            sizes={
-              isPortrait
-                ? "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                : featured
-                  ? "(max-width: 1024px) 100vw, 55vw"
-                  : "(max-width: 768px) 100vw, 33vw"
-            }
-            className={`object-cover object-center transition-all duration-500 ease-out group-hover:scale-[1.04] ${
-              frameReady ? "opacity-0" : "opacity-85"
-            }`}
-          />
+          {/* Subtle shimmer while each video's unique frame decodes */}
+          {!frameReady && !videoFailed && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 animate-pulse bg-[radial-gradient(ellipse_at_50%_40%,rgba(56,189,248,0.14),transparent_70%)]"
+            />
+          )}
 
-          {/* Authentic video preview frame loaded lazily via metadata + timestamp */}
-          {!videoFailed && (
+          {/* Fallback photo only if the video fails to decode */}
+          {videoFailed && (
+            <Image
+              src={video.posterFallback}
+              alt={copy.title}
+              fill
+              sizes={
+                isPortrait
+                  ? "(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                  : featured
+                    ? "(max-width: 1024px) 100vw, 55vw"
+                    : "(max-width: 768px) 100vw, 33vw"
+              }
+              className="object-cover object-center opacity-90 transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            />
+          )}
+
+          {/* Real unique video frame loaded lazily and sought deterministically */}
+          {inView && !videoFailed && (
             <video
-              src={`${video.src}#t=${video.previewTime}`}
-              preload="metadata"
+              ref={videoRef}
+              src={video.src}
+              preload="auto"
               muted
               playsInline
               tabIndex={-1}
               aria-hidden="true"
-              onLoadedData={() => setFrameReady(true)}
-              onError={() => setVideoFailed(true)}
               className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-all duration-500 ease-out group-hover:scale-[1.04] ${
                 frameReady ? "opacity-100" : "opacity-0"
               }`}
@@ -91,15 +197,15 @@ export function VideoCard({
 
           {/* Top-left tag badge */}
           <span
-            className={`glass-surface absolute top-2.5 left-2.5 inline-flex items-center gap-1 rounded-full font-bold whitespace-nowrap text-[var(--text-primary)] shadow-sm ${
+            className={`glass-surface absolute top-2.5 left-2.5 inline-flex max-w-[calc(100%-1.25rem)] items-center gap-1 rounded-full font-bold whitespace-nowrap text-[var(--text-primary)] shadow-sm ${
               compact ? "px-2 py-0.5 text-[0.65rem]" : "px-2.5 py-1 text-[0.7rem]"
             }`}
           >
             <span
               aria-hidden="true"
-              className="h-1.5 w-1.5 rounded-full bg-[var(--brand-primary)]"
+              className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand-primary)]"
             />
-            {copy.tag}
+            <span className="truncate">{copy.tag}</span>
           </span>
 
           {/* Bottom-right duration badge */}
