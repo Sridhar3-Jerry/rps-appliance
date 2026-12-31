@@ -27,7 +27,6 @@ export const ta: TranslationDictionary = {
   },
   common: {
     brandName: "RPS Appliances",
-    salemVisit: "சேலத்தில் சேவைக்கு அழைத்து முன்பதிவு செய்யுங்கள். 1 மணி நேரத்திற்குள் வருவோம்.",
     brandTagline: "ஏசி • பிரிட்ஜ் • வாஷிங் மெஷின்",
     bookService: "சேவை முன்பதிவு",
     getQuote: "சேவை மதிப்பீடு பெற",
@@ -837,6 +836,8 @@ export const ta: TranslationDictionary = {
       "ஏர் கண்டிஷனர் (AC), குளிர்சாதனப் பெட்டி மற்றும் வாஷிங் மெஷின் ஆகியவற்றிற்கான நம்பகமான வீட்டு வாசல் சேவை, பழுதுபார்ப்பு மற்றும் நிறுவல்.",
     quickLinksTitle: "விரைவு இணைப்புகள்",
     servicesTitle: "எங்கள் சேவைகள்",
+    coverage: "சேலத்தில் எங்கிருந்தாலும்",
+    arrival: "1 மணி நேரத்திற்குள் வருவோம்.",
     contactTitle: "தொடர்பு விவரங்கள்",
     acService: "ஏசி சேவை, பழுதுபார்ப்பு & நிறுவல்",
     fridgeService: "பிரிட்ஜ் பழுதுபார்ப்பு & குளிரூட்டல்",

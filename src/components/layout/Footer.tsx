@@ -25,6 +25,26 @@ export function Footer() {
   return (
     <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
       <Container className="py-10 pb-[max(9.5rem,calc(8rem+env(safe-area-inset-bottom)))] sm:py-16 sm:pb-24">
+        <div className="mb-10 flex flex-col items-center gap-5 rounded-2xl bg-gradient-to-r from-[#0b3582] to-[#0957c7] px-5 py-6 text-center text-white sm:px-8 md:flex-row md:justify-between md:text-left">
+          <div className="flex flex-col items-center gap-3 md:flex-row md:gap-5">
+            <Clock aria-hidden="true" className="h-12 w-12 shrink-0 rounded-full bg-white/15 p-2.5" />
+            <h2 className="text-balance text-xl font-bold leading-snug sm:text-2xl lg:text-3xl">
+              {t.footer.coverage}{" "}
+              <span className="text-amber-200">{t.footer.arrival}</span>
+            </h2>
+          </div>
+          <a
+            href={toTelHref(BUSINESS_CONFIG.contact.phoneHref)}
+            onClick={() => trackPhoneClick("footer")}
+            className="inline-flex shrink-0 items-center justify-center gap-3 rounded-xl bg-white px-5 py-3 text-[#0b3582] shadow-sm transition-colors hover:bg-blue-50"
+          >
+            <Phone aria-hidden="true" className="h-5 w-5" />
+            <span className="text-left">
+              <span className="block text-xs font-semibold">{t.common.callNow}</span>
+              <span className="block font-bold">{BUSINESS_CONFIG.contact.phoneDisplay}</span>
+            </span>
+          </a>
+        </div>
         <motion.div
           variants={staggerContainer}
           initial="hidden"
@@ -119,9 +139,6 @@ export function Footer() {
                   className="transition-colors hover:text-[var(--brand-primary)]"
                 >
                   {BUSINESS_CONFIG.contact.phoneDisplay}
-                  <span className="mt-1 block text-xs font-semibold text-[var(--brand-primary)]">
-                    {t.common.salemVisit}
-                  </span>
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
