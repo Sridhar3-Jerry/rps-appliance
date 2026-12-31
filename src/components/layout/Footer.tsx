@@ -119,6 +119,9 @@ export function Footer() {
                   className="transition-colors hover:text-[var(--brand-primary)]"
                 >
                   {BUSINESS_CONFIG.contact.phoneDisplay}
+                  <span className="mt-1 block text-xs font-semibold text-[var(--brand-primary)]">
+                    {t.common.salemVisit}
+                  </span>
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
@@ -136,7 +139,14 @@ export function Footer() {
                 <AnimatedIcon variant="pin" className="mt-0.5 text-[var(--brand-primary)]">
                   <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </AnimatedIcon>
-                <span>{addressText}</span>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BUSINESS_CONFIG.address.displayEn)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-dotted underline-offset-4 hover:text-[var(--brand-primary)]"
+                >
+                  {addressText}
+                </a>
               </li>
               <li className="flex items-start gap-2.5">
                 <AnimatedIcon variant="calendar" className="mt-0.5 text-[var(--brand-primary)]">

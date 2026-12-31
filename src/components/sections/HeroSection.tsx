@@ -9,6 +9,7 @@ import {
 import {
   ArrowRight,
   CheckCircle2,
+  Clock,
   Fan,
   Phone,
   ShieldCheck,
@@ -160,6 +161,14 @@ export function HeroSection({ googleReviews = null }: HeroSectionProps) {
                 />
               </ButtonLink>
             </motion.div>
+
+            <motion.p
+              variants={heroTextItem}
+              className="inline-flex max-w-full items-center gap-2 rounded-2xl bg-[var(--bg-subtle)] px-3 py-2 text-sm font-semibold text-[var(--brand-primary)]"
+            >
+              <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />
+              {t.common.salemVisit}
+            </motion.p>
 
             {/* Overall rating badge inside initial viewport (prefers live Google reviews when configured) */}
             {googleReviews && googleReviews.totalReviewCount > 0 ? (

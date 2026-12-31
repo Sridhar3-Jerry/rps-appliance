@@ -27,6 +27,7 @@ export const en: TranslationDictionary = {
   },
   common: {
     brandName: "RPS Appliances",
+    salemVisit: "Call to book in Salem. We’ll arrive within 1 hour.",
     brandTagline: "AC • Refrigerator • Washing Machine",
     bookService: "Book a Service",
     getQuote: "Get a Service Quote",

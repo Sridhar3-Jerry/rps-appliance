@@ -27,6 +27,7 @@ export const ta: TranslationDictionary = {
   },
   common: {
     brandName: "RPS Appliances",
+    salemVisit: "சேலத்தில் சேவைக்கு அழைத்து முன்பதிவு செய்யுங்கள். 1 மணி நேரத்திற்குள் வருவோம்.",
     brandTagline: "ஏசி • பிரிட்ஜ் • வாஷிங் மெஷின்",
     bookService: "சேவை முன்பதிவு",
     getQuote: "சேவை மதிப்பீடு பெற",

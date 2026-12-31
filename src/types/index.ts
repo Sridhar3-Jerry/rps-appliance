@@ -125,6 +125,7 @@ export interface TranslationDictionary {
   };
   common: {
     brandName: string;
+    salemVisit: string;
     brandTagline: string;
     bookService: string;
     getQuote: string;

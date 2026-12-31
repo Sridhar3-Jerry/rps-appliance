@@ -38,8 +38,8 @@ export const BUSINESS_CONFIG = {
     region: "Tamil Nadu",
     postalCode: "636006",
     country: "IN",
-    displayEn: "45/34, New Trichy Branch Road 1, Linemedu, Salem - 636006",
-    displayTa: "45/34, புது திருச்சி கிளை ரோடு 1, லைன்மேடு, சேலம் - 636006",
+    displayEn: "45/34, New Trichy Branch Road 1, Linemedu, Salem, Tamil Nadu 636006, India",
+    displayTa: "45/34, புது திருச்சி கிளை ரோடு 1, லைன்மேடு, சேலம், தமிழ்நாடு 636006, இந்தியா",
   },
 
   serviceAreas: {
