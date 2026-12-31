@@ -173,7 +173,13 @@ export function ServiceVideosSection({
                         ))}
                       </div>
                       {landscapeVideos.length > 2 && (
-                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                        <div
+                          className={`grid grid-cols-1 gap-5 sm:grid-cols-2 ${
+                            landscapeVideos.length === 4
+                              ? "lg:grid-cols-2"
+                              : "lg:grid-cols-3"
+                          }`}
+                        >
                           {landscapeVideos.slice(2).map((video, idx) => (
                             <VideoCard
                               key={video.id}
@@ -219,7 +225,9 @@ export function ServiceVideosSection({
                       ? "max-w-xs grid-cols-1 sm:max-w-sm"
                       : portraitVideos.length === 2
                         ? "max-w-2xl grid-cols-2"
-                        : "grid-cols-2 lg:grid-cols-4"
+                        : portraitVideos.length === 3
+                          ? "grid-cols-2 sm:grid-cols-3"
+                          : "grid-cols-2 lg:grid-cols-4"
                   }`}
                 >
                   {portraitVideos.map((video, idx) => (

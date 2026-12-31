@@ -86,6 +86,16 @@ export interface GoogleReviewsData {
   reviews: GoogleReview[];
 }
 
+export interface Testimonial {
+  id: string;
+  name: Record<Locale, string>;
+  location: Record<Locale, string>;
+  appliance: ApplianceKey;
+  rating: number;
+  text: Record<Locale, string>;
+  dateLabel: Record<Locale, string>;
+}
+
 export interface EnquiryFormValues {
   customerName: string;
   mobileNumber: string;
@@ -233,6 +243,30 @@ export interface TranslationDictionary {
       verifiedViaGoogle: string;
       heroRatingSummary: string;
       googleRatingTitle: string;
+    };
+    testimonials: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      averageLabel: string;
+      outOfLabel: string;
+      reviewsCountLabel: string;
+      showingStoriesLabel: string;
+      viewAllCta: string;
+      readMore: string;
+      readLess: string;
+      starRowAria: string;
+      prevAria: string;
+      nextAria: string;
+      goToAria: string;
+      pauseAria: string;
+      playAria: string;
+      autoScrollLabel: string;
+      pausedLabel: string;
+      swipeHint: string;
+      feedbackPrompt: string;
+      feedbackCta: string;
+      whatsappFeedbackMessage: string;
     };
     faq: {
       eyebrow: string;

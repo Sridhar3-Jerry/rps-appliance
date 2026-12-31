@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/RPS-Appliances-Plus.mp4
+/RPS-Appliances.mp4

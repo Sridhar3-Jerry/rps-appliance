@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
 import { ProblemSelectorSection } from "@/components/sections/ProblemSelectorSection";
+import { ServiceGallery } from "@/components/sections/ServiceGallery";
 import { ServicesDetailSection } from "@/components/sections/ServicesDetailSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildBreadcrumbSchema, buildPageMetadata, getSiteUrl } from "@/lib/seo";
@@ -65,6 +66,7 @@ export default function ServicesPage() {
       <JsonLd data={servicesBreadcrumb} />
       <JsonLd data={servicesCatalogSchema} />
       <ServicesDetailSection />
+      <ServiceGallery />
       <ProblemSelectorSection />
       <ContactCtaSection />
     </>

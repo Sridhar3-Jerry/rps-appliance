@@ -15,7 +15,6 @@ import {
   ThermometerSnowflake,
   Waves,
 } from "lucide-react";
-import Image from "next/image";
 import { useRef } from "react";
 import { BUSINESS_CONFIG } from "@/config/business";
 import {
@@ -32,10 +31,9 @@ import { AnimatedIcon } from "@/components/ui/AnimatedIcon";
 import { ButtonLink, ShineButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { GoogleRatingBadge } from "@/components/ui/GoogleRatingBadge";
-import {
-  AirflowBackground,
-  FloatingBadge,
-} from "@/components/ui/MotionPrimitives";
+import { HeroFilm } from "@/components/ui/HeroFilm";
+import { TestimonialsRatingBadge } from "@/components/ui/TestimonialsRatingBadge";
+import { AirflowBackground } from "@/components/ui/MotionPrimitives";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
 interface HeroSectionProps {
@@ -52,15 +50,10 @@ export function HeroSection({ googleReviews = null }: HeroSectionProps) {
     offset: ["start start", "end start"],
   });
 
-  const imageY = useTransform(
+  const reelY = useTransform(
     scrollYProgress,
     [0, 1],
-    [0, prefersReduced ? 0 : 42]
-  );
-  const imageScale = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [1, prefersReduced ? 1 : 1.05]
+    [0, prefersReduced ? 0 : 24]
   );
 
   const whatsappUrl = buildWhatsAppUrl(t.floating.whatsappDefaultMessage);
@@ -81,7 +74,7 @@ export function HeroSection({ googleReviews = null }: HeroSectionProps) {
       />
       <AirflowBackground />
 
-      <Container className="relative py-8 sm:py-14 lg:py-18 xl:py-20">
+      <Container className="relative py-8 lg:py-[clamp(1rem,4svh,3.5rem)]">
         <div className="grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Content column */}
           <motion.div
@@ -91,7 +84,7 @@ export function HeroSection({ googleReviews = null }: HeroSectionProps) {
               hidden: {},
               visible: { transition: { staggerChildren: 0.055 } },
             }}
-            className="flex min-w-0 flex-col gap-4 sm:gap-5 lg:col-span-6"
+            className="flex min-w-0 flex-col gap-4 sm:gap-5 lg:col-span-6 lg:gap-[clamp(0.75rem,2svh,1.25rem)]"
           >
             <motion.span
               variants={heroTextItem}
@@ -168,8 +161,12 @@ export function HeroSection({ googleReviews = null }: HeroSectionProps) {
               </ButtonLink>
             </motion.div>
 
-            {/* Prominent Google Rating badge inside initial viewport (hidden if unconfigured) */}
-            <GoogleRatingBadge data={googleReviews} />
+            {/* Overall rating badge inside initial viewport (prefers live Google reviews when configured) */}
+            {googleReviews && googleReviews.totalReviewCount > 0 ? (
+              <GoogleRatingBadge data={googleReviews} />
+            ) : (
+              <TestimonialsRatingBadge />
+            )}
 
             <motion.p
               variants={heroTextItem}
@@ -197,98 +194,64 @@ export function HeroSection({ googleReviews = null }: HeroSectionProps) {
             </motion.ul>
           </motion.div>
 
-          {/* Visual column with animated lighting border & parallax */}
+          {/* Service film and trust strip */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 18 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.58, delay: 0.08, ease: MOTION_EASE }}
-            className="relative lg:col-span-6"
+            style={{ y: reelY }}
+            className="relative mx-auto w-full min-w-0 max-w-[38rem] will-change-transform lg:col-span-6 lg:self-start"
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-3 -bottom-3 hidden h-full w-full rounded-[2rem] border border-[var(--brand-primary)]/18 bg-[var(--brand-primary-soft)]/50 sm:block"
-            />
-
-            <div className="glow-border-shell glow-border-shell-active [--card-radius:1.75rem]">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[calc(1.75rem-1px)] bg-[var(--bg-subtle)] shadow-[var(--shadow-elevated)]">
-                <motion.div
-                  style={{ y: imageY, scale: imageScale }}
-                  className="relative h-full w-full will-change-transform"
-                >
-                  <Image
-                    src="/images/hero-technician.jpg"
-                    alt={t.home.hero.imageAlt}
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover object-top"
-                  />
-                </motion.div>
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#07101f]/36 via-transparent to-transparent"
-                />
-              </div>
+            <div className="relative mx-auto w-full max-w-[max(10rem,calc(100svh-10rem))] scroll-mt-20 lg:max-w-[max(10rem,calc(100svh-14rem))]">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-3 -bottom-3 hidden h-full w-full rounded-[2rem] border border-[var(--brand-primary)]/18 bg-[var(--brand-primary-soft)]/50 sm:block"
+              />
+              <HeroFilm />
             </div>
 
-            <FloatingBadge
-              offsetY={5}
-              duration={6}
-              className="mt-3 sm:absolute sm:bottom-5 sm:left-5 sm:mt-0 sm:max-w-[270px]"
-            >
-              <div className="glass-surface glow-border-shell flex items-center gap-3 rounded-2xl px-4 py-3 shadow-[var(--shadow-elevated)] [--card-radius:1rem]">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-white shadow-sm">
+            {/* Clean trust badge & appliance chips neatly below the player (zero overlay clutter) */}
+            <div className="relative mt-4 flex flex-wrap items-center justify-center gap-2.5">
+              <div className="glass-surface flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 shadow-xs">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary)] text-white shadow-xs">
                   <AnimatedIcon variant="shield" glow>
-                    <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                    <ShieldCheck className="h-4 w-4" aria-hidden="true" />
                   </AnimatedIcon>
                 </span>
                 <div className="min-w-0 leading-snug">
-                  <p className="text-sm font-bold text-[var(--text-primary)]">
+                  <p className="text-xs font-bold text-[var(--text-primary)]">
                     {t.home.hero.badgeTitle}
                   </p>
-                  <p className="text-xs text-[var(--text-secondary)]">
+                  <p className="text-[0.7rem] text-[var(--text-secondary)]">
                     {t.home.hero.badgeSubtitle}
                   </p>
                 </div>
               </div>
-            </FloatingBadge>
 
-            <FloatingBadge
-              offsetY={6}
-              duration={5.2}
-              delay={0.6}
-              className="hidden xl:block xl:absolute xl:top-5 xl:-right-4"
-            >
-              <div className="glass-surface glow-border-shell flex flex-col gap-2 rounded-2xl p-3 shadow-[var(--shadow-elevated)] [--card-radius:1rem]">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)]">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--brand-primary-soft)] text-[var(--brand-primary)]">
-                    <AnimatedIcon variant="fan" continuous duration={7}>
-                      <Fan className="h-3.5 w-3.5" aria-hidden="true" />
-                    </AnimatedIcon>
-                  </span>
-                  <span>{t.home.hero.floatingChips.ac}</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)]">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--brand-sky-soft)] text-[var(--brand-sky)]">
-                    <AnimatedIcon variant="snowflake" continuous duration={16}>
-                      <ThermometerSnowflake
-                        className="h-3.5 w-3.5"
-                        aria-hidden="true"
-                      />
-                    </AnimatedIcon>
-                  </span>
-                  <span>{t.home.hero.floatingChips.fridge}</span>
-                </div>
-                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--text-primary)]">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-[var(--brand-accent-soft)] text-[var(--brand-accent)]">
-                    <AnimatedIcon variant="cooling" continuous duration={3.6}>
-                      <Waves className="h-3.5 w-3.5" aria-hidden="true" />
-                    </AnimatedIcon>
-                  </span>
-                  <span>{t.home.hero.floatingChips.washer}</span>
-                </div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1.5 text-[0.7rem] font-semibold text-[var(--text-primary)] shadow-xs">
+                  <Fan
+                    className="h-3.5 w-3.5 text-[var(--brand-primary)]"
+                    aria-hidden="true"
+                  />
+                  <span>{t.appliancesShort.ac}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1.5 text-[0.7rem] font-semibold text-[var(--text-primary)] shadow-xs">
+                  <ThermometerSnowflake
+                    className="h-3.5 w-3.5 text-[var(--brand-sky)]"
+                    aria-hidden="true"
+                  />
+                  <span>{t.appliancesShort.refrigerator}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-2.5 py-1.5 text-[0.7rem] font-semibold text-[var(--text-primary)] shadow-xs">
+                  <Waves
+                    className="h-3.5 w-3.5 text-[var(--brand-accent)]"
+                    aria-hidden="true"
+                  />
+                  <span>{t.appliancesShort["washing-machine"]}</span>
+                </span>
               </div>
-            </FloatingBadge>
+            </div>
           </motion.div>
         </div>
       </Container>

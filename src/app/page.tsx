@@ -1,3 +1,4 @@
+import { ServiceGallery } from "@/components/sections/ServiceGallery";
 import type { Metadata } from "next";
 import { BrandsSection } from "@/components/sections/BrandsSection";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
@@ -8,6 +9,7 @@ import { ProblemSelectorSection } from "@/components/sections/ProblemSelectorSec
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { ServiceCardsSection } from "@/components/sections/ServiceCardsSection";
 import { ServiceVideosSection } from "@/components/sections/ServiceVideosSection";
+import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { WhyChooseSection } from "@/components/sections/WhyChooseSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getGoogleReviews } from "@/lib/google-reviews";
@@ -34,17 +36,25 @@ const faqSchema = buildFaqSchema(en.home.faq.items);
 
 export default async function HomePage() {
   const googleReviews = await getGoogleReviews();
+  const hasGoogleReviews = Boolean(
+    googleReviews && googleReviews.totalReviewCount > 0
+  );
 
   return (
     <>
       <JsonLd data={faqSchema} />
       <HeroSection googleReviews={googleReviews} />
       <ServiceCardsSection />
+      <ServiceGallery />
       <ProblemSelectorSection />
       <WhyChooseSection />
       <ProcessSection />
       <ServiceVideosSection />
-      <GoogleReviewsSection data={googleReviews} />
+      {hasGoogleReviews ? (
+        <GoogleReviewsSection data={googleReviews} />
+      ) : (
+        <TestimonialsSection />
+      )}
       <BrandsSection />
       <FaqSection />
       <ContactCtaSection />
