@@ -68,11 +68,6 @@ export function Footer() {
             <p className="mt-4 max-w-sm text-sm leading-relaxed">
               {t.footer.description}
             </p>
-            {BUSINESS_CONFIG.usingPlaceholderContacts && (
-              <p className="mt-4 inline-flex items-center rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[0.72rem] font-medium text-amber-800 dark:text-amber-300">
-                {t.footer.placeholderTag}
-              </p>
-            )}
           </motion.div>
 
           <motion.div variants={staggerItem} className="lg:col-span-2">
@@ -142,17 +137,19 @@ export function Footer() {
                   {BUSINESS_CONFIG.contact.phoneDisplay}
                 </a>
               </li>
-              <li className="flex items-start gap-2.5">
-                <AnimatedIcon variant="envelope" className="mt-0.5 text-[var(--brand-primary)]">
-                  <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-                </AnimatedIcon>
-                <a
-                  href={`mailto:${BUSINESS_CONFIG.contact.email}`}
-                  className="break-all transition-colors hover:text-[var(--brand-primary)]"
-                >
-                  {BUSINESS_CONFIG.contact.email}
-                </a>
-              </li>
+              {BUSINESS_CONFIG.contact.email && (
+                <li className="flex items-start gap-2.5">
+                  <AnimatedIcon variant="envelope" className="mt-0.5 text-[var(--brand-primary)]">
+                    <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </AnimatedIcon>
+                  <a
+                    href={`mailto:${BUSINESS_CONFIG.contact.email}`}
+                    className="break-all transition-colors hover:text-[var(--brand-primary)]"
+                  >
+                    {BUSINESS_CONFIG.contact.email}
+                  </a>
+                </li>
+              )}
               <li className="flex items-start gap-2.5">
                 <AnimatedIcon variant="pin" className="mt-0.5 text-[var(--brand-primary)]">
                   <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />

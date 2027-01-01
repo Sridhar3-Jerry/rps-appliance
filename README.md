@@ -23,7 +23,7 @@ Update `src/config/business.ts` with verified business information:
 - `contact.email`
 - `address` and `serviceAreas` (`en` and `ta`)
 - `hours` (`openingHoursSpecification`, `en`, `ta`)
-- Set `usingPlaceholderContacts: false` once all verified details are entered so full `LocalBusiness` structured data is emitted and placeholder notices are hidden.
+- Leave the email empty to hide email links until a verified address is available.
 
 ## Google Reviews Integration (Optional)
 

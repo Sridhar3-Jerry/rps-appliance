@@ -43,8 +43,6 @@ export const ta: TranslationDictionary = {
     toggleMenu: "வழிசெலுத்தல் பட்டியலைத் திறக்கவும்",
     closeMenu: "வழிசெலுத்தல் பட்டியலை மூடவும்",
     languageLabel: "மொழியை மாற்றவும்",
-    placeholderNotice:
-      "மாதிரித் தொடர்பு விவரங்கள் காட்டப்படுகின்றன. வெளியீட்டிற்கு முன் src/config/business.ts கோப்பைப் புதுப்பிக்கவும்.",
   },
   nav: {
     home: "முகப்பு",
@@ -843,7 +841,6 @@ export const ta: TranslationDictionary = {
     fridgeService: "பிரிட்ஜ் பழுதுபார்ப்பு & குளிரூட்டல்",
     washerService: "வாஷிங் மெஷின் பழுதுபார்ப்பு",
     copyright: "© {year} RPS Appliances. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.",
-    placeholderTag: "மாதிரி விவரங்கள் — வெளியீட்டிற்கு முன் மாற்றவும்",
     disclaimer:
       "சுயாதீன வீட்டு உபகரண பழுதுபார்ப்பு சேவை. பிற பிராண்ட் பெயர்கள் அந்தந்த உரிமையாளர்களுக்குச் சொந்தமானவை.",
   },

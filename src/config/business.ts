@@ -18,9 +18,6 @@ export const BUSINESS_CONFIG = {
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
       : "http://localhost:3000"),
 
-  /** Flag to surface a subtle placeholder notice when real details are not yet configured */
-  usingPlaceholderContacts: true,
-
   contact: {
     phoneDisplay: "+91 72004 58846",
     /** E.164 href format for tel: links */
@@ -30,8 +27,7 @@ export const BUSINESS_CONFIG = {
     /** Digits only with country code for https://wa.me/<number> */
     whatsappNumber: "917200458846",
 
-    /** Business email (PLACEHOLDER — replace with actual email address) */
-    email: "service@rpsappliances.example",
+    email: "",
   },
 
   address: {

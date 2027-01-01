@@ -143,7 +143,6 @@ export interface TranslationDictionary {
     toggleMenu: string;
     closeMenu: string;
     languageLabel: string;
-    placeholderNotice: string;
   };
   nav: {
     home: string;
@@ -440,7 +439,6 @@ export interface TranslationDictionary {
     fridgeService: string;
     washerService: string;
     copyright: string;
-    placeholderTag: string;
     disclaimer: string;
   };
   videos: {

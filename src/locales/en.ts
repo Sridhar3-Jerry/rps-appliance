@@ -43,8 +43,6 @@ export const en: TranslationDictionary = {
     toggleMenu: "Open navigation menu",
     closeMenu: "Close navigation menu",
     languageLabel: "Switch language",
-    placeholderNotice:
-      "Placeholder contact details shown. Update src/config/business.ts before launch.",
   },
   nav: {
     home: "Home",
@@ -843,7 +841,6 @@ export const en: TranslationDictionary = {
     fridgeService: "Refrigerator Repair & Cooling",
     washerService: "Washing Machine Repair",
     copyright: "© {year} RPS Appliances. All rights reserved.",
-    placeholderTag: "Placeholder details — update before launch",
     disclaimer:
       "Independent appliance repair service. All third-party brand names belong to their respective owners.",
   },

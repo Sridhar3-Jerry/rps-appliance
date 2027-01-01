@@ -166,24 +166,26 @@ export function ContactPageSection() {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-3.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 transition-colors hover:border-[var(--brand-primary)]/40">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary-soft)] text-[var(--brand-primary)]">
-                      <AnimatedIcon variant="envelope">
-                        <Mail className="h-5 w-5" aria-hidden="true" />
-                      </AnimatedIcon>
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-xs font-semibold text-[var(--text-muted)]">
-                        {t.contactPage.info.emailLabel}
-                      </p>
-                      <a
-                        href={`mailto:${BUSINESS_CONFIG.contact.email}`}
-                        className="mt-0.5 block break-all text-sm font-bold text-[var(--text-primary)] hover:text-[var(--brand-primary)]"
-                      >
-                        {BUSINESS_CONFIG.contact.email}
-                      </a>
+                  {BUSINESS_CONFIG.contact.email && (
+                    <div className="flex items-start gap-3.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 transition-colors hover:border-[var(--brand-primary)]/40">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary-soft)] text-[var(--brand-primary)]">
+                        <AnimatedIcon variant="envelope">
+                          <Mail className="h-5 w-5" aria-hidden="true" />
+                        </AnimatedIcon>
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-[var(--text-muted)]">
+                          {t.contactPage.info.emailLabel}
+                        </p>
+                        <a
+                          href={`mailto:${BUSINESS_CONFIG.contact.email}`}
+                          className="mt-0.5 block break-all text-sm font-bold text-[var(--text-primary)] hover:text-[var(--brand-primary)]"
+                        >
+                          {BUSINESS_CONFIG.contact.email}
+                        </a>
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   <div className="flex items-start gap-3.5 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4 transition-colors hover:border-[var(--brand-primary)]/40">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary-soft)] text-[var(--brand-primary)]">
