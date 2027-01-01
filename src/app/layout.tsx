@@ -12,6 +12,7 @@ import {
   buildWebSiteSchema,
   getSiteUrl,
 } from "@/lib/seo";
+import { en } from "@/locales/en";
 import { ContactContextProvider } from "@/providers/ContactContextProvider";
 import { LanguageProvider } from "@/providers/LanguageProvider";
 import { MotionConfigProvider } from "@/providers/MotionConfigProvider";
@@ -43,12 +44,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: {
-    default: "AC Service Salem | 24×7 AC, Fridge & Washing Machine Service",
-    template: "%s",
-  },
-  description:
-    "24×7 doorstep AC, refrigerator, and washing machine repair, installation & gas refill service in Salem. Call or WhatsApp +91 72004 58846.",
+  title: en.meta.home.title,
+  description: en.meta.home.description,
   applicationName: BUSINESS_CONFIG.name,
   authors: [{ name: BUSINESS_CONFIG.name }],
   creator: BUSINESS_CONFIG.name,
@@ -61,7 +58,6 @@ export const metadata: Metadata = {
   },
   keywords: [
     "AC Service Salem",
-    "AC service Salem",
     "AC repair Salem",
     "AC installation Salem",
     "AC gas refill Salem",

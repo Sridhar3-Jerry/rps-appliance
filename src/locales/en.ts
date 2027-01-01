@@ -5,22 +5,22 @@ export const en: TranslationDictionary = {
     siteName: "AC Service Salem",
     siteTagline: "AC, Refrigerator & Washing Machine Service in Salem",
     home: {
-      title: "AC Service Salem | 24×7 AC, Fridge & Washing Machine Service",
+      title: "AC Service Salem | 24×7 AC, Fridge & Washing Machine Repair",
       description:
         "24×7 doorstep AC, refrigerator, and washing machine repair, installation & gas refill service in Salem. Call or WhatsApp +91 72004 58846.",
     },
     services: {
-      title: "Appliance Services in Salem | Repairs, Cleaning & Installation",
+      title: "Appliance Repair & Installation | AC Service Salem",
       description:
-        "Explore 12 services for ACs, refrigerators and washing machines in Salem. Compare cleaning, installation and repair options and request a technician visit.",
+        "Compare AC cleaning, installation and repair options in Salem. Book a doorstep visit for your air conditioner, refrigerator or washing machine.",
     },
     about: {
-      title: "About AC Service Salem | Trusted Appliance Repair in Salem",
+      title: "About AC Service Salem | Our Appliance Repair Team",
       description:
         "Meet AC Service Salem. Learn how we inspect appliance faults, explain repair options and arrange doorstep service.",
     },
     contact: {
-      title: "Contact AC Service Salem | Book 24×7 Appliance Service",
+      title: "Contact AC Service Salem | Book a Doorstep Visit",
       description:
         "Call or WhatsApp +91 72004 58846 for AC, fridge or washing machine service in Salem. Find our address or send a service enquiry online.",
     },

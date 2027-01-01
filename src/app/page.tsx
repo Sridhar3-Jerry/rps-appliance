@@ -24,7 +24,6 @@ export const metadata: Metadata = buildPageMetadata({
   ogImageAlt: en.home.hero.imageAlt,
   keywords: [
     "AC Service Salem",
-    "AC service Salem",
     "refrigerator repair Salem",
     "washing machine repair Salem",
     "24x7 home appliance service Salem",

@@ -4,7 +4,9 @@ import { en } from "@/locales/en";
 import type { ApplianceKey, FaqItem } from "@/types";
 
 export function getSiteUrl(): string {
-  return BUSINESS_CONFIG.siteUrl.replace(/\/+$/, "");
+  const value = BUSINESS_CONFIG.siteUrl;
+  const url = new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`);
+  return url.origin;
 }
 
 interface PageMetadataOptions {
@@ -25,7 +27,7 @@ export function buildPageMetadata({
   ogImageAlt = `${BUSINESS_CONFIG.name} technician servicing home appliances in Salem`,
 }: PageMetadataOptions): Metadata {
   const siteUrl = getSiteUrl();
-  const canonicalUrl = `${siteUrl}${path === "/" ? "" : path}`;
+  const canonicalUrl = `${siteUrl}${path}`;
   const absoluteImage = `${siteUrl}${ogImage}`;
 
   return {
@@ -64,7 +66,7 @@ export function buildPageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: [absoluteImage],
+      images: [{ url: absoluteImage, alt: ogImageAlt }],
     },
   };
 }
@@ -165,7 +167,7 @@ export function buildBreadcrumbSchema(
       "@type": "ListItem",
       position: idx + 1,
       name: item.name,
-      item: `${siteUrl}${item.path === "/" ? "/" : item.path}`,
+      item: `${siteUrl}${item.path}`,
     })),
   };
 }

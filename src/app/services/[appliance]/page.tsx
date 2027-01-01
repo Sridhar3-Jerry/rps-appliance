@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props) {
   };
   return buildPageMetadata({
     path: `/services/${section.id}`,
-    title: `${en.appliancesShort[section.id]} Repair & Service in Salem | AC Service Salem`,
+    title: `${en.appliancesShort[section.id]} Repair & Service | ${BUSINESS_CONFIG.name}`,
     description: descriptions[section.id],
     ogImage: section.image,
     ogImageAlt: section.imageAlt,

@@ -13,10 +13,9 @@ export const BUSINESS_CONFIG = {
   legalName: "AC Service Salem",
 
   /** Canonical site URL used for SEO, Open Graph, sitemap.xml, and robots.txt */
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ||
-    (process.env.VERCEL_PROJECT_PRODUCTION_URL
-      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "http://localhost:3000"),
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() ||
+    "http://localhost:3000",
 
   contact: {
     phoneDisplay: "+91 72004 58846",
