@@ -1,5 +1,7 @@
 "use client";
 
+import { ServiceAreas } from "@/components/ui/ServiceAreas";
+
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -27,7 +29,6 @@ import { PageHero } from "./PageHero";
 
 export function AboutPageSection() {
   const { locale, t } = useLanguage();
-  const serviceAreas = BUSINESS_CONFIG.serviceAreas[locale];
   const telHref = toTelHref(BUSINESS_CONFIG.contact.phoneHref);
   const whatsappUrl = buildWhatsAppUrl(t.floating.whatsappDefaultMessage);
 
@@ -250,16 +251,7 @@ export function AboutPageSection() {
                 </p>
               </div>
             </div>
-            <div className="flex flex-wrap gap-2 lg:max-w-md lg:justify-end">
-              {serviceAreas.map((area) => (
-                <span
-                  key={area}
-                  className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3.5 py-2 text-xs font-bold text-[var(--text-primary)] shadow-xs"
-                >
-                  {area}
-                </span>
-              ))}
-            </div>
+            <ServiceAreas locale={locale} />
           </AnimatedCard>
         </Container>
       </section>

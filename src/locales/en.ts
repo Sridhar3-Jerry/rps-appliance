@@ -7,7 +7,7 @@ export const en: TranslationDictionary = {
     home: {
       title: "RPS Appliances Salem | 24×7 AC, Fridge & Washing Machine Service",
       description:
-        "24×7 doorstep AC, refrigerator, and washing machine repair, installation & gas refill service in Linemedu, Salem. Call or WhatsApp +91 72004 58846.",
+        "24×7 doorstep AC, refrigerator, and washing machine repair, installation & gas refill service in Salem. Call or WhatsApp +91 72004 58846.",
     },
     services: {
       title: "Appliance Services in Salem | Repairs, Cleaning & Installation",
@@ -17,12 +17,12 @@ export const en: TranslationDictionary = {
     about: {
       title: "About RPS Appliances | Trusted Appliance Repair in Salem",
       description:
-        "Meet RPS Appliances in Linemedu, Salem. Learn how we inspect appliance faults, explain repair options and arrange doorstep service.",
+        "Meet RPS Appliances in Salem. Learn how we inspect appliance faults, explain repair options and arrange doorstep service.",
     },
     contact: {
       title: "Contact RPS Appliances Salem | Book 24×7 Appliance Service",
       description:
-        "Call or WhatsApp +91 72004 58846 for AC, fridge or washing machine service in Salem. Find our Linemedu address or send a service enquiry online.",
+        "Call or WhatsApp +91 72004 58846 for AC, fridge or washing machine service in Salem. Find our address or send a service enquiry online.",
     },
   },
   common: {
@@ -423,7 +423,7 @@ export const en: TranslationDictionary = {
       eyebrow: "Customer Testimonials",
       title: "What Homeowners Say About Our Service",
       subtitle:
-        "Feedback from households across Salem and nearby areas for AC, refrigerator, and washing machine service and repair.",
+        "Feedback from households in our service areas for AC, refrigerator, and washing machine service and repair.",
       averageLabel: "Average rating",
       outOfLabel: "out of 5",
       reviewsCountLabel: "Based on {count} happy customers",
@@ -801,7 +801,7 @@ export const en: TranslationDictionary = {
         { day: "24×7 Service Available", time: "Monday – Sunday" },
       ],
       serviceAreasNote:
-        "Replace placeholder address, phone number, hours, and service localities in src/config/business.ts with verified business details.",
+        "Select a region to see the locations we serve.",
     },
   },
   cta: {
@@ -836,8 +836,8 @@ export const en: TranslationDictionary = {
       "Professional doorstep service, repair, and installation for air conditioners, refrigerators, and washing machines.",
     quickLinksTitle: "Quick Links",
     servicesTitle: "Our Services",
-    coverage: "Anywhere in Salem.",
-    arrival: "We’ll be there within 1 hour.",
+    coverage: "In our Salem service areas,",
+    arrival: "we’ll be there within 1 hour.",
     contactTitle: "Contact Details",
     acService: "AC Service, Repair & Installation",
     fridgeService: "Refrigerator Repair & Cooling",

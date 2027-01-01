@@ -1,3 +1,5 @@
+import type { ServiceArea } from "@/config/service-areas";
+
 export type Locale = "en" | "ta";
 
 export type Theme = "light" | "dark";
@@ -89,7 +91,7 @@ export interface GoogleReviewsData {
 export interface Testimonial {
   id: string;
   name: Record<Locale, string>;
-  location: Record<Locale, string>;
+  location?: ServiceArea;
   appliance: ApplianceKey;
   rating: number;
   text: Record<Locale, string>;

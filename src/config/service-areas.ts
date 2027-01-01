@@ -1,0 +1,98 @@
+export const serviceAreaGroups = [
+  {
+    title: { en: "Salem City", ta: "சேலம் நகரம்" },
+    areas: [
+      { en: "Salem", ta: "சேலம்" },
+      { en: "Hasthampatti", ta: "அஸ்தம்பட்டி" },
+      { en: "Fairlands", ta: "ஃபேர்லேண்ட்ஸ்" },
+      { en: "Swarnapuri", ta: "சுவர்ணபுரி" },
+      { en: "Alagapuram", ta: "அழகாபுரம்" },
+      { en: "Meyyanur", ta: "மெய்யனூர்" },
+      { en: "Five Roads", ta: "ஐந்து ரோடு" },
+      { en: "Ammapet", ta: "அம்மாபேட்டை" },
+      { en: "Gugai", ta: "குகை" },
+      { en: "Shevapet", ta: "செவ்வாய்ப்பேட்டை" },
+      { en: "Suramangalam", ta: "சூரமங்கலம்" },
+      { en: "Kondalampatti", ta: "கொண்டலாம்பட்டி" },
+      { en: "Seelanaickenpatti", ta: "சீலநாயக்கன்பட்டி" },
+      { en: "Dadagapatti", ta: "தாதகாப்பட்டி" },
+      { en: "Nethimedu", ta: "நெத்திமேடு" },
+      { en: "Udayapatti", ta: "உடையாப்பட்டி" },
+      { en: "Ponnammapet", ta: "பொன்னம்மாபேட்டை" },
+      { en: "Kannankurichi", ta: "கன்னங்குறிச்சி" },
+      { en: "Gorimedu", ta: "கோரிமேடு" },
+    ],
+  },
+  {
+    title: { en: "North Salem & Yercaud", ta: "வடக்கு சேலம் மற்றும் ஏற்காடு" },
+    areas: [
+      { en: "Salem North", ta: "சேலம் வடக்கு" },
+      { en: "Omalur", ta: "ஓமலூர்" },
+      { en: "Kadayampatti", ta: "காடையாம்பட்டி" },
+      { en: "Deevattipatti", ta: "தீவட்டிப்பட்டி" },
+      { en: "Tumbipadi", ta: "தும்பிப்பாடி" },
+      { en: "Kamalapuram", ta: "காமலாபுரம்" },
+      { en: "Mettur", ta: "மேட்டூர்" },
+      { en: "Mecheri", ta: "மேச்சேரி" },
+      { en: "Nangavalli", ta: "நங்கவள்ளி" },
+      { en: "Jalakandapuram", ta: "ஜலகண்டாபுரம்" },
+      { en: "Mallapuram", ta: "மல்லாபுரம்" },
+      { en: "Karuppur", ta: "கருப்பூர்" },
+      { en: "Yercaud", ta: "ஏற்காடு" },
+    ],
+  },
+  {
+    title: { en: "East Salem & Attur", ta: "கிழக்கு சேலம் மற்றும் ஆத்தூர்" },
+    areas: [
+      { en: "Salem East", ta: "சேலம் கிழக்கு" },
+      { en: "Ayothiapattinam", ta: "அயோத்தியாப்பட்டணம்" },
+      { en: "Vazhapadi", ta: "வாழப்பாடி" },
+      { en: "Belur", ta: "பேளூர்" },
+      { en: "Pethanaickenpalayam", ta: "பெத்தநாயக்கன்பாளையம்" },
+      { en: "Ethapur", ta: "ஏத்தாப்பூர்" },
+      { en: "Attur", ta: "ஆத்தூர்" },
+      { en: "Malliyakarai", ta: "மல்லியக்கரை" },
+      { en: "Thalaivasal", ta: "தலைவாசல்" },
+      { en: "Aragalur", ta: "ஆறகளூர்" },
+      { en: "Tumbal", ta: "தும்பல்" },
+      { en: "Puthur", ta: "புதூர்" },
+    ],
+  },
+  {
+    title: { en: "West Salem & Sankagiri", ta: "மேற்கு சேலம் மற்றும் சங்ககிரி" },
+    areas: [
+      { en: "Salem West", ta: "சேலம் மேற்கு" },
+      { en: "Taramangalam", ta: "தாரமங்கலம்" },
+      { en: "Edappadi (Idappadi)", ta: "எடப்பாடி" },
+      { en: "Konganapuram", ta: "கொங்கணாபுரம்" },
+      { en: "Sankagiri", ta: "சங்ககிரி" },
+      { en: "Thevur", ta: "தேவூர்" },
+      { en: "Poolampatti", ta: "பூலாம்பட்டி" },
+      { en: "Siragapadi", ta: "சீரகாபாடி" },
+      { en: "Chinna Siragapadi", ta: "சின்ன சீரகாபாடி" },
+      { en: "Kakapalayam", ta: "காகாபாளையம்" },
+    ],
+  },
+  {
+    title: { en: "South Salem & Rasipuram", ta: "தெற்கு சேலம் மற்றும் ராசிபுரம்" },
+    areas: [
+      { en: "Salem South", ta: "சேலம் தெற்கு" },
+      { en: "Attayampatti", ta: "ஆட்டையாம்பட்டி" },
+      { en: "Mallasamudram", ta: "மல்லசமுத்திரம்" },
+      { en: "Kalipatti", ta: "காளிப்பட்டி" },
+      { en: "Malur", ta: "மாலூர்" },
+      { en: "Rasipuram", ta: "ராசிபுரம்" },
+      { en: "Kumarapalayam", ta: "குமாரபாளையம்" },
+      { en: "Bhavani", ta: "பவானி" },
+      { en: "Anthiyur", ta: "அந்தியூர்" },
+    ],
+  },
+] as const;
+
+const areas = serviceAreaGroups.flatMap((group) => [...group.areas]);
+export type ServiceArea = (typeof areas)[number];
+
+export const serviceAreas = {
+  en: areas.map((area) => area.en),
+  ta: areas.map((area) => area.ta),
+};

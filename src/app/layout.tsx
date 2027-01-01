@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "24×7 doorstep AC, refrigerator, and washing machine repair, installation & gas refill service in Linemedu, Salem. Call or WhatsApp +91 72004 58846.",
+    "24×7 doorstep AC, refrigerator, and washing machine repair, installation & gas refill service in Salem. Call or WhatsApp +91 72004 58846.",
   applicationName: BUSINESS_CONFIG.name,
   authors: [{ name: BUSINESS_CONFIG.name }],
   creator: BUSINESS_CONFIG.name,
@@ -70,7 +70,6 @@ export const metadata: Metadata = {
     "fridge service Salem",
     "washing machine repair Salem",
     "washing machine service Salem",
-    "home appliance repair Linemedu Salem",
     "24x7 AC repair Salem",
   ],
   robots: {

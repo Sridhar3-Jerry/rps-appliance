@@ -1,5 +1,7 @@
 "use client";
 
+import { ServiceAreas } from "@/components/ui/ServiceAreas";
+
 import { motion } from "framer-motion";
 import {
   Clock,
@@ -38,7 +40,6 @@ export function ContactPageSection() {
       ? BUSINESS_CONFIG.address.displayTa
       : BUSINESS_CONFIG.address.displayEn;
   const hours = BUSINESS_CONFIG.hours[locale];
-  const serviceAreas = BUSINESS_CONFIG.serviceAreas[locale];
   const hasVerifiedGoogleUrl = Boolean(
     BUSINESS_CONFIG.google.reviewsUrl || BUSINESS_CONFIG.google.writeReviewUrl
   );
@@ -262,16 +263,7 @@ export function ContactPageSection() {
                 <h3 className="text-base font-extrabold text-[var(--text-primary)]">
                   {t.contactPage.info.areasLabel}
                 </h3>
-                <div className="mt-3.5 flex flex-wrap gap-2">
-                  {serviceAreas.map((area) => (
-                    <span
-                      key={area}
-                      className="inline-flex items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)]"
-                    >
-                      {area}
-                    </span>
-                  ))}
-                </div>
+                <ServiceAreas locale={locale} />
 
                 {hasVerifiedGoogleUrl && (
                   <div className="mt-5 flex flex-wrap gap-2 border-t border-[var(--border-subtle)] pt-4">
@@ -302,11 +294,9 @@ export function ContactPageSection() {
                   </div>
                 )}
 
-                {BUSINESS_CONFIG.usingPlaceholderContacts && (
-                  <p className="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs leading-relaxed text-amber-800 dark:text-amber-300">
-                    {t.contactPage.info.serviceAreasNote}
-                  </p>
-                )}
+                <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {t.contactPage.info.serviceAreasNote}
+                </p>
               </SpotlightCard>
             </motion.aside>
           </div>

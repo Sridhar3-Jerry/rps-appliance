@@ -1,5 +1,7 @@
 "use client";
 
+import { ServiceAreas } from "@/components/ui/ServiceAreas";
+
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -281,7 +283,7 @@ export function ServicesDetailSection({
                   <div className="order-first flex flex-col lg:order-last lg:col-span-7">
                     <p className="font-semibold text-[var(--brand-primary)]">
                       {section.eyebrow} &middot;{" "}
-                      {BUSINESS_CONFIG.serviceAreas[locale][0]}
+                      {locale === "ta" ? "சேலம்" : "Salem"}
                     </p>
                     <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
                       {section.title}
@@ -389,6 +391,12 @@ export function ServicesDetailSection({
             </section>
           );
         })}
+      <section className="py-10">
+        <Container>
+          <h2 className="mb-3 text-xl font-bold">{t.home.whyChoose.coverageTitle}</h2>
+          <ServiceAreas locale={locale} />
+        </Container>
+      </section>
     </>
   );
 }

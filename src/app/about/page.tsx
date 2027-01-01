@@ -17,7 +17,6 @@ export const metadata: Metadata = buildPageMetadata({
   keywords: [
     "about RPS Appliances",
     "appliance technicians Salem",
-    "Linemedu AC service team",
     "reliable appliance repair Salem",
   ],
 });
@@ -47,7 +46,7 @@ export default function AboutPage() {
       <JsonLd data={aboutPageSchema} />
       <AboutPageSection />
       <ServiceVideosSection variant="compact" surface="subtle" />
-      <WhyChooseSection />
+      <WhyChooseSection showCoverage={false} />
       <BrandsSection />
       <ContactCtaSection />
     </>

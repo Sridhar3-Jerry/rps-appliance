@@ -1,5 +1,7 @@
 "use client";
 
+import { ServiceAreas } from "@/components/ui/ServiceAreas";
+
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -11,7 +13,6 @@ import {
   ShieldCheck,
   Wrench,
 } from "lucide-react";
-import { BUSINESS_CONFIG } from "@/config/business";
 import { MOTION_EASE, MOTION_VIEWPORT } from "@/lib/motion";
 import { useLanguage } from "@/providers/LanguageProvider";
 import type { FeatureItem } from "@/types";
@@ -36,12 +37,11 @@ const ICON_MAP: Record<
   checkCircle: { icon: CheckCircle2, anim: "check" },
 };
 
-export function WhyChooseSection() {
+export function WhyChooseSection({ showCoverage = true }: { showCoverage?: boolean }) {
   const { locale, t } = useLanguage();
   const [leadItem, ...otherItems] = t.home.whyChoose.items;
   const leadMeta = leadItem ? ICON_MAP[leadItem.icon] : ICON_MAP.wrench;
   const LeadIcon = leadMeta.icon;
-  const serviceAreas = BUSINESS_CONFIG.serviceAreas[locale];
 
   return (
     <section className="section-py bg-[var(--bg-page)]">
@@ -131,37 +131,30 @@ export function WhyChooseSection() {
               })}
             </SpotlightCard>
 
-            <AnimatedCard
-              radius="1.25rem"
-              hoverLift={false}
-              innerClassName="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between"
-            >
-              <div className="flex items-start gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary-soft)] text-[var(--brand-primary)]">
-                  <AnimatedIcon variant="pin">
-                    <MapPin className="h-4 w-4" aria-hidden="true" />
-                  </AnimatedIcon>
-                </span>
-                <div>
-                  <h3 className="text-sm font-bold text-[var(--text-primary)]">
-                    {t.home.whyChoose.coverageTitle}
-                  </h3>
-                  <p className="mt-0.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-                    {t.home.whyChoose.coverageSubtitle}
-                  </p>
-                </div>
-              </div>
-              <div className="flex flex-wrap gap-1.5 sm:max-w-[360px] sm:justify-end">
-                {serviceAreas.map((area) => (
-                  <span
-                    key={area}
-                    className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-semibold text-[var(--text-secondary)]"
-                  >
-                    {area}
+            {showCoverage && (
+              <AnimatedCard
+                radius="1.25rem"
+                hoverLift={false}
+                innerClassName="flex flex-col gap-4 p-5"
+              >
+                <div className="flex items-start gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-primary-soft)] text-[var(--brand-primary)]">
+                    <AnimatedIcon variant="pin">
+                      <MapPin className="h-4 w-4" aria-hidden="true" />
+                    </AnimatedIcon>
                   </span>
-                ))}
-              </div>
-            </AnimatedCard>
+                  <div>
+                    <h3 className="text-sm font-bold text-[var(--text-primary)]">
+                      {t.home.whyChoose.coverageTitle}
+                    </h3>
+                    <p className="mt-0.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {t.home.whyChoose.coverageSubtitle}
+                    </p>
+                  </div>
+                </div>
+                <ServiceAreas locale={locale} />
+              </AnimatedCard>
+            )}
           </div>
         </div>
       </Container>

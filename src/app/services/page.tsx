@@ -1,3 +1,4 @@
+import { serviceAreas } from "@/config/service-areas";
 import type { Metadata } from "next";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
 import { ProblemSelectorSection } from "@/components/sections/ProblemSelectorSection";
@@ -54,7 +55,7 @@ const servicesCatalogSchema = {
         provider: {
           "@id": `${siteUrl}/#localbusiness`,
         },
-        areaServed: "Salem, Tamil Nadu",
+        areaServed: serviceAreas.en,
       },
     })),
   },

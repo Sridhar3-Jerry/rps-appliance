@@ -1,5 +1,6 @@
 "use client";
 
+import { serviceAreas } from "@/config/service-areas";
 import { CheckCircle2, RotateCcw } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
@@ -419,6 +420,7 @@ export function EnquiryForm() {
           <input
             id="enquiry-location"
             name="location"
+            list="service-areas"
             type="text"
             autoComplete="street-address"
             enterKeyHint="next"
@@ -435,6 +437,9 @@ export function EnquiryForm() {
                 : "border-[var(--border-strong)]"
             )}
           />
+          <datalist id="service-areas">
+            {serviceAreas[locale].map((area) => <option key={area} value={area} />)}
+          </datalist>
           {errors.location && (
             <p
               id="error-location"

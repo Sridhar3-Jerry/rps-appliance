@@ -114,21 +114,12 @@ export function buildLocalBusinessSchema() {
       postalCode: BUSINESS_CONFIG.address.postalCode,
       addressCountry: BUSINESS_CONFIG.address.country,
     },
-    areaServed: [
-      ...BUSINESS_CONFIG.serviceAreas.en.map((district) => ({
-        "@type": "AdministrativeArea",
-        name: `${district} District`,
-      })),
-      {
-        "@type": "AdministrativeArea",
-        name: BUSINESS_CONFIG.address.region,
-      },
-    ],
+    areaServed: BUSINESS_CONFIG.serviceAreas.en,
     contactPoint: {
       "@type": "ContactPoint",
       telephone: BUSINESS_CONFIG.contact.phoneHref,
       contactType: "customer service",
-      areaServed: "IN",
+      areaServed: BUSINESS_CONFIG.serviceAreas.en,
       availableLanguage: ["English", "Tamil"],
       hoursAvailable: {
         "@type": "OpeningHoursSpecification",

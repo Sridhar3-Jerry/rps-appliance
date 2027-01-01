@@ -1,3 +1,5 @@
+import { serviceAreas } from "./service-areas";
+
 /**
  * Centralized Business Configuration for RPS Appliances.
  *
@@ -42,28 +44,7 @@ export const BUSINESS_CONFIG = {
     displayTa: "45/34, புது திருச்சி கிளை ரோடு 1, லைன்மேடு, சேலம், தமிழ்நாடு 636006, இந்தியா",
   },
 
-  serviceAreas: {
-    en: [
-      "Salem",
-      "Namakkal",
-      "Erode",
-      "Dharmapuri",
-      "Krishnagiri",
-      "Kallakurichi",
-      "Karur",
-      "Tiruppur",
-    ],
-    ta: [
-      "சேலம்",
-      "நாமக்கல்",
-      "ஈரோடு",
-      "தர்மபுரி",
-      "கிருஷ்ணகிரி",
-      "கள்ளக்குறிச்சி",
-      "கரூர்",
-      "திருப்பூர்",
-    ],
-  },
+  serviceAreas,
 
   hours: {
     /** Opening hours formatted for schema.org LocalBusiness */

@@ -1,10 +1,11 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { ChevronDown, Clock, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { NAV_ITEMS } from "@/config/navigation";
+import { serviceAreaGroups } from "@/config/service-areas";
 import { trackPhoneClick } from "@/lib/analytics";
 import { MOTION_VIEWPORT, staggerContainer, staggerItem } from "@/lib/motion";
 import { toTelHref } from "@/lib/utils";
@@ -180,6 +181,38 @@ export function Footer() {
             </ul>
           </motion.div>
         </motion.div>
+
+        <section
+          aria-labelledby="footer-service-areas"
+          className="mt-10 border-t border-[var(--border-subtle)] pt-7"
+        >
+          <h2
+            id="footer-service-areas"
+            className="flex items-center gap-2 text-lg font-bold text-[var(--text-primary)]"
+          >
+            <MapPin aria-hidden="true" className="h-5 w-5 shrink-0 text-[var(--brand-primary)]" />
+            {t.home.whyChoose.coverageTitle}
+          </h2>
+          <div className="mt-5 divide-y divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]">
+            {serviceAreaGroups.map(({ title, areas }) => (
+              <details key={title.en} name="footer-areas" className="group">
+                <summary className="flex cursor-pointer list-none items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold leading-6 text-[var(--text-primary)] hover:text-[var(--brand-primary)] focus-visible:outline-2 focus-visible:outline-[var(--brand-primary)] group-open:text-[var(--brand-primary)] sm:px-5 [&::-webkit-details-marker]:hidden">
+                  {title[locale]}
+                  <span className="ml-auto rounded-full bg-[var(--bg-subtle)] px-2.5 text-xs leading-6 tabular-nums">
+                    {areas.length}
+                  </span>
+                  <ChevronDown aria-hidden="true" className="h-4 w-4 shrink-0 group-open:rotate-180 motion-safe:transition-transform" />
+                </summary>
+                <ul className="grid gap-x-4 gap-y-2 px-4 pb-5 text-sm leading-6 break-words sm:grid-cols-3 sm:px-5 lg:grid-cols-4">
+                  {areas.map((area) => (
+                    <li key={area.en}>{area[locale]}</li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </div>
+          <p className="mt-5 text-sm leading-relaxed">{t.aboutPage.coverage.subtitle}</p>
+        </section>
 
         <div className="mt-10 flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-6 pr-16 text-xs text-[var(--text-muted)] sm:pr-20 md:flex-row md:items-center md:justify-between lg:pr-0">
           <p>{t.footer.copyright.replace("{year}", String(year))}</p>

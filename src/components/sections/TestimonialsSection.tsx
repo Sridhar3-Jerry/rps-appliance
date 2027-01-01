@@ -306,7 +306,7 @@ export function TestimonialsSection() {
     isDuplicate: boolean
   ) => {
     const name = item.name[locale];
-    const location = item.location[locale];
+    const location = item.location?.[locale];
     const text = item.text[locale];
     const dateLabel = item.dateLabel[locale];
     const applianceMeta = APPLIANCE_META[item.appliance];
@@ -340,10 +340,12 @@ export function TestimonialsSection() {
                 <p className="truncate text-sm font-bold text-[var(--text-primary)]">
                   {name}
                 </p>
-                <p className="flex items-center gap-1 truncate text-xs text-[var(--text-muted)]">
-                  <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
-                  <span className="truncate">{location}</span>
-                </p>
+                {location && (
+                  <p className="flex items-center gap-1 truncate text-xs text-[var(--text-muted)]">
+                    <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{location}</span>
+                  </p>
+                )}
               </div>
             </div>
 

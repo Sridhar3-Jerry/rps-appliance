@@ -16,9 +16,9 @@ export const TESTIMONIALS_DISPLAY_COUNT = "500+";
  */
 export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
   {
-    id: "karthik-linemedu",
+    id: "karthik-salem",
     name: { en: "Karthik Sundaram", ta: "கார்த்திக் சுந்தரம்" },
-    location: { en: "Linemedu, Salem", ta: "லைன்மேடு, சேலம்" },
+    location: { en: "Salem", ta: "சேலம்" },
     appliance: "ac",
     rating: 5,
     text: {
@@ -30,7 +30,7 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
   {
     id: "priya-fairlands",
     name: { en: "Priya Lakshmi", ta: "பிரியா லட்சுமி" },
-    location: { en: "Fairlands, Salem", ta: "ஃபேர்லேண்ட்ஸ், சேலம்" },
+    location: { en: "Fairlands", ta: "ஃபேர்லேண்ட்ஸ்" },
     appliance: "refrigerator",
     rating: 5,
     text: {
@@ -42,7 +42,7 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
   {
     id: "suresh-hasthampatti",
     name: { en: "Suresh Babu", ta: "சுரேஷ் பாபு" },
-    location: { en: "Hasthampatti, Salem", ta: "அஸ்தம்பட்டி, சேலம்" },
+    location: { en: "Hasthampatti", ta: "அஸ்தம்பட்டி" },
     appliance: "washing-machine",
     rating: 5,
     text: {
@@ -54,7 +54,7 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
   {
     id: "meena-alagapuram",
     name: { en: "Meenakshi R.", ta: "மீனாட்சி ஆர்." },
-    location: { en: "Alagapuram, Salem", ta: "அழகாபுரம், சேலம்" },
+    location: { en: "Alagapuram", ta: "அழகாபுரம்" },
     appliance: "ac",
     rating: 4,
     text: {
@@ -66,7 +66,7 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
   {
     id: "vijay-swarnapuri",
     name: { en: "Vijayakumar N.", ta: "விஜயகுமார் என்." },
-    location: { en: "Swarnapuri, Salem", ta: "சொர்ணபுரி, சேலம்" },
+    location: { en: "Swarnapuri", ta: "சுவர்ணபுரி" },
     appliance: "refrigerator",
     rating: 5,
     text: {
@@ -78,7 +78,7 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
   {
     id: "anitha-gugai",
     name: { en: "Anitha Selvam", ta: "அனிதா செல்வம்" },
-    location: { en: "Gugai, Salem", ta: "குகை, சேலம்" },
+    location: { en: "Gugai", ta: "குகை" },
     appliance: "washing-machine",
     rating: 5,
     text: {
@@ -90,7 +90,7 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
   {
     id: "senthil-shevapet",
     name: { en: "Senthil Nathan", ta: "செந்தில் நாதன்" },
-    location: { en: "Shevapet, Salem", ta: "செவ்வாய்ப்பேட்டை, சேலம்" },
+    location: { en: "Shevapet", ta: "செவ்வாய்ப்பேட்டை" },
     appliance: "ac",
     rating: 5,
     text: {
@@ -102,7 +102,7 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
   {
     id: "divya-fiveroads",
     name: { en: "Divya Bharathi", ta: "திவ்யா பாரதி" },
-    location: { en: "Five Roads, Salem", ta: "ஃபைவ் ரோட்ஸ், சேலம்" },
+    location: { en: "Five Roads", ta: "ஐந்து ரோடு" },
     appliance: "refrigerator",
     rating: 5,
     text: {
@@ -114,7 +114,7 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
   {
     id: "manoj-meyyanur",
     name: { en: "Manoj Kumar", ta: "மனோஜ் குமார்" },
-    location: { en: "Meyyanur, Salem", ta: "மெய்யனூர், சேலம்" },
+    location: { en: "Meyyanur", ta: "மெய்யனூர்" },
     appliance: "ac",
     rating: 5,
     text: {
@@ -126,7 +126,7 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
   {
     id: "kavitha-suramangalam",
     name: { en: "Kavitha Moorthy", ta: "கவிதா மூர்த்தி" },
-    location: { en: "Suramangalam, Salem", ta: "சூரமங்கலம், சேலம்" },
+    location: { en: "Suramangalam", ta: "சூரமங்கலம்" },
     appliance: "washing-machine",
     rating: 4,
     text: {
@@ -138,7 +138,7 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
   {
     id: "arun-ammapet",
     name: { en: "Arun Prasad", ta: "அருண் பிரசாத்" },
-    location: { en: "Ammapet, Salem", ta: "அம்மாபேட்டை, சேலம்" },
+    location: { en: "Ammapet", ta: "அம்மாபேட்டை" },
     appliance: "ac",
     rating: 5,
     text: {
@@ -150,7 +150,7 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
   {
     id: "lakshmi-kondalampatti",
     name: { en: "Lakshmi Narayanan", ta: "லட்சுமி நாராயணன்" },
-    location: { en: "Kondalampatti, Salem", ta: "கொண்டலாம்பட்டி, சேலம்" },
+    location: { en: "Kondalampatti", ta: "கொண்டலாம்பட்டி" },
     appliance: "refrigerator",
     rating: 5,
     text: {
@@ -160,9 +160,9 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
     dateLabel: { en: "1 month ago", ta: "1 மாதத்திற்கு முன்" },
   },
   {
-    id: "deepak-narasothipatti",
+    id: "deepak-salem",
     name: { en: "Deepak Raj", ta: "தீபக் ராஜ்" },
-    location: { en: "Narasothipatti, Salem", ta: "நரசோத்திப்பட்டி, சேலம்" },
+    location: { en: "Salem", ta: "சேலம்" },
     appliance: "washing-machine",
     rating: 5,
     text: {
@@ -174,7 +174,7 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
   {
     id: "revathi-seelanaickenpatti",
     name: { en: "Revathi P.", ta: "ரேவதி பி." },
-    location: { en: "Seelanaickenpatti, Salem", ta: "சீலநாயக்கன்பட்டி, சேலம்" },
+    location: { en: "Seelanaickenpatti", ta: "சீலநாயக்கன்பட்டி" },
     appliance: "ac",
     rating: 4,
     text: {
@@ -186,7 +186,7 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
   {
     id: "prakash-omalur",
     name: { en: "Prakash Velu", ta: "பிரகாஷ் வேலு" },
-    location: { en: "Omalur, Salem", ta: "ஓமலூர், சேலம்" },
+    location: { en: "Omalur", ta: "ஓமலூர்" },
     appliance: "refrigerator",
     rating: 5,
     text: {
@@ -198,7 +198,7 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
   {
     id: "nandhini-attur",
     name: { en: "Nandhini K.", ta: "நந்தினி கே." },
-    location: { en: "Attur Road, Salem", ta: "ஆத்தூர் ரோடு, சேலம்" },
+    location: { en: "Salem", ta: "சேலம்" },
     appliance: "washing-machine",
     rating: 5,
     text: {
@@ -210,7 +210,7 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
   {
     id: "ramesh-rasipuram",
     name: { en: "Ramesh Kumar", ta: "ரமேஷ் குமார்" },
-    location: { en: "Rasipuram, Namakkal", ta: "ராசிபுரம், நாமக்கல்" },
+    location: { en: "Rasipuram", ta: "ராசிபுரம்" },
     appliance: "ac",
     rating: 5,
     text: {
@@ -220,9 +220,8 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
     dateLabel: { en: "3 months ago", ta: "3 மாதங்களுக்கு முன்" },
   },
   {
-    id: "suganya-namakkal",
+    id: "suganya",
     name: { en: "Suganya Mohan", ta: "சுகன்யா மோகன்" },
-    location: { en: "Namakkal", ta: "நாமக்கல்" },
     appliance: "refrigerator",
     rating: 4,
     text: {
@@ -234,7 +233,7 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
   {
     id: "ganesh-yercaud",
     name: { en: "Ganesh Murugan", ta: "கணேஷ் முருகன்" },
-    location: { en: "Yercaud Foothills, Salem", ta: "ஏற்காடு அடிவாரம், சேலம்" },
+    location: { en: "Salem", ta: "சேலம்" },
     appliance: "washing-machine",
     rating: 5,
     text: {
@@ -244,9 +243,9 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
     dateLabel: { en: "3 months ago", ta: "3 மாதங்களுக்கு முன்" },
   },
   {
-    id: "brinda-erode",
+    id: "brinda-sankagiri",
     name: { en: "Brinda S.", ta: "பிருந்தா எஸ்." },
-    location: { en: "Erode Road, Sankagiri", ta: "ஈரோடு ரோடு, சங்ககிரி" },
+    location: { en: "Sankagiri", ta: "சங்ககிரி" },
     appliance: "ac",
     rating: 5,
     text: {
