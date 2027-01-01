@@ -15,7 +15,7 @@ export const metadata: Metadata = buildPageMetadata({
   ogImage: "/images/about-team.jpg",
   ogImageAlt: en.aboutPage.hero.imageAlt,
   keywords: [
-    "about RPS Appliances",
+    "about AC Service Salem",
     "appliance technicians Salem",
     "reliable appliance repair Salem",
   ],

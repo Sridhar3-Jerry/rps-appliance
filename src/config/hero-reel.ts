@@ -34,8 +34,8 @@ export const HERO_REEL_SCENES: readonly HeroReelScene[] = [
       ta: "சேலம் • 24×7 சேவை",
     },
     title: {
-      en: "RPS Appliances Doorstep Care",
-      ta: "RPS Appliances வீட்டு வாசல் சேவை",
+      en: "AC Service Salem Doorstep Care",
+      ta: "AC Service Salem வீட்டு வாசல் சேவை",
     },
     caption: {
       en: "AC, Refrigerator & Washing Machine experts at your home.",
@@ -180,7 +180,7 @@ export const HERO_REEL_SCENES: readonly HeroReelScene[] = [
 
 export const HERO_REEL_UI_COPY = {
   en: {
-    regionLabel: "RPS Appliances service explainer video reel",
+    regionLabel: "AC Service Salem service explainer video reel",
     playAria: "Play explainer reel",
     pauseAria: "Pause explainer reel",
     prevAria: "Previous scene",
@@ -193,7 +193,7 @@ export const HERO_REEL_UI_COPY = {
     paused: "Paused",
   },
   ta: {
-    regionLabel: "RPS Appliances சேவை விளக்க வீடியோ தொகுப்பு",
+    regionLabel: "AC Service Salem சேவை விளக்க வீடியோ தொகுப்பு",
     playAria: "வீடியோ தொகுப்பை இயக்கவும்",
     pauseAria: "வீடியோ தொகுப்பை நிறுத்தவும்",
     prevAria: "முந்தைய காட்சி",

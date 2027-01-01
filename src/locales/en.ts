@@ -2,10 +2,10 @@ import type { TranslationDictionary } from "@/types";
 
 export const en: TranslationDictionary = {
   meta: {
-    siteName: "RPS Appliances",
+    siteName: "AC Service Salem",
     siteTagline: "AC, Refrigerator & Washing Machine Service in Salem",
     home: {
-      title: "RPS Appliances Salem | 24×7 AC, Fridge & Washing Machine Service",
+      title: "AC Service Salem | 24×7 AC, Fridge & Washing Machine Service",
       description:
         "24×7 doorstep AC, refrigerator, and washing machine repair, installation & gas refill service in Salem. Call or WhatsApp +91 72004 58846.",
     },
@@ -15,18 +15,18 @@ export const en: TranslationDictionary = {
         "Explore 12 services for ACs, refrigerators and washing machines in Salem. Compare cleaning, installation and repair options and request a technician visit.",
     },
     about: {
-      title: "About RPS Appliances | Trusted Appliance Repair in Salem",
+      title: "About AC Service Salem | Trusted Appliance Repair in Salem",
       description:
-        "Meet RPS Appliances in Salem. Learn how we inspect appliance faults, explain repair options and arrange doorstep service.",
+        "Meet AC Service Salem. Learn how we inspect appliance faults, explain repair options and arrange doorstep service.",
     },
     contact: {
-      title: "Contact RPS Appliances Salem | Book 24×7 Appliance Service",
+      title: "Contact AC Service Salem | Book 24×7 Appliance Service",
       description:
         "Call or WhatsApp +91 72004 58846 for AC, fridge or washing machine service in Salem. Find our address or send a service enquiry online.",
     },
   },
   common: {
-    brandName: "RPS Appliances",
+    brandName: "AC Service Salem",
     brandTagline: "AC • Refrigerator • Washing Machine",
     bookService: "Book a Service",
     getQuote: "Get a Service Quote",
@@ -89,7 +89,7 @@ export const en: TranslationDictionary = {
         "Convenient doorstep visits scheduled on call or WhatsApp",
       ],
       imageAlt:
-        "RPS Appliances technician inspecting a modern white wall-mounted split air conditioner in a bright home living room",
+        "AC Service Salem technician inspecting a modern white wall-mounted split air conditioner in a bright home living room",
       badgeTitle: "Doorstep Diagnostics",
       badgeSubtitle: "Clear check before any repair",
       floatingChips: {
@@ -312,7 +312,7 @@ export const en: TranslationDictionary = {
       },
     },
     whyChoose: {
-      eyebrow: "Why Choose RPS Appliances",
+      eyebrow: "Why Choose AC Service Salem",
       title: "Straightforward Service Built Around Your Home",
       subtitle:
         "Clear diagnosis, neat workmanship, and direct communication in English or Tamil.",
@@ -397,7 +397,7 @@ export const en: TranslationDictionary = {
       subtitle:
         "Maintenance, troubleshooting, and repair support across widely used home appliance makes.",
       disclaimer:
-        "RPS Appliances provides independent repair and maintenance services. All brand names and trademarks belong to their respective owners and do not imply manufacturer affiliation.",
+        "AC Service Salem provides independent repair and maintenance services. All brand names and trademarks belong to their respective owners and do not imply manufacturer affiliation.",
     },
     reviews: {
       eyebrow: "Verified Google Reviews",
@@ -441,7 +441,7 @@ export const en: TranslationDictionary = {
       feedbackPrompt: "Booked a service with us recently?",
       feedbackCta: "Share Feedback on WhatsApp",
       whatsappFeedbackMessage:
-        "Hello RPS Appliances, I would like to share feedback about my recent appliance service.",
+        "Hello AC Service Salem, I would like to share feedback about my recent appliance service.",
     },
     faq: {
       eyebrow: "Frequently Asked Questions",
@@ -454,7 +454,7 @@ export const en: TranslationDictionary = {
       items: [
         {
           id: "faq-booking",
-          question: "How do I book a service visit with RPS Appliances?",
+          question: "How do I book a service visit with AC Service Salem?",
           answer:
             "Use the quick issue selector, submit the enquiry form on our Contact Us page to open a prefilled WhatsApp message, or tap Call Now to speak directly with our team.",
         },
@@ -501,7 +501,7 @@ export const en: TranslationDictionary = {
       secondaryCta: "Call Now",
       whatsappCta: "Chat on WhatsApp",
       imageAlt:
-        "RPS Appliances technician inspecting a stainless-steel refrigerator with a multimeter beside a washing machine",
+        "AC Service Salem technician inspecting a stainless-steel refrigerator with a multimeter beside a washing machine",
       badgeTitle: "Root-Cause Inspection",
       badgeSubtitle: "AC, Refrigerator & Washer",
     },
@@ -662,12 +662,12 @@ export const en: TranslationDictionary = {
   },
   aboutPage: {
     hero: {
-      eyebrow: "About RPS Appliances",
+      eyebrow: "About AC Service Salem",
       title: "Practical Appliance Care Built on Honesty and Craft",
       subtitle:
         "We focus exclusively on air conditioners, refrigerators, and washing machines — helping households keep essential appliances running safely and reliably.",
       imageAlt:
-        "Two smiling uniformed RPS Appliances technicians standing in a clean service workshop",
+        "Two smiling uniformed AC Service Salem technicians standing in a clean service workshop",
       badgeTitle: "Focused Specialists",
       badgeSubtitle: "Transparent doorstep service",
     },
@@ -675,12 +675,12 @@ export const en: TranslationDictionary = {
       eyebrow: "Who We Are",
       title: "Dedicated Specialists for Everyday Home Appliances",
       paragraphs: [
-        "When an air conditioner stops cooling on a warm afternoon, a refrigerator loses temperature, or a washing machine refuses to drain, daily household routines pause immediately. RPS Appliances was built to make dependable doorstep repair and servicing straightforward.",
+        "When an air conditioner stops cooling on a warm afternoon, a refrigerator loses temperature, or a washing machine refuses to drain, daily household routines pause immediately. AC Service Salem was built to make dependable doorstep repair and servicing straightforward.",
         "Instead of spreading attention across every electronic gadget, we concentrate strictly on the three appliances that matter most to home comfort and hygiene: air conditioners, refrigerators, and washing machines. That focus keeps our diagnostic process structured, our tools ready, and our communication clear.",
         "Every visit starts with listening to the symptoms you noticed, checking the appliance methodically, and explaining the repair options clearly so you can make an informed decision with no pressure.",
       ],
       imageAlt:
-        "Two uniformed RPS Appliances technicians standing inside a bright, well-organized service workshop",
+        "Two uniformed AC Service Salem technicians standing inside a bright, well-organized service workshop",
       focusTitle: "What We Service",
       focusItems: [
         "Split & window AC service, repair, gas refill & installation",
@@ -742,7 +742,7 @@ export const en: TranslationDictionary = {
       subtitle:
         "Tell us your appliance problem using the form below to open a prefilled WhatsApp message, or call our service team directly.",
       imageAlt:
-        "Friendly RPS Appliances service technician speaking on a smartphone beside a dark-blue tool bag",
+        "Friendly AC Service Salem service technician speaking on a smartphone beside a dark-blue tool bag",
       badgeTitle: "Direct Service Support",
       badgeSubtitle: "English & Tamil assistance",
     },
@@ -813,20 +813,20 @@ export const en: TranslationDictionary = {
     whatsappButton: "Chat on WhatsApp",
   },
   floating: {
-    whatsappAria: "Chat with RPS Appliances on WhatsApp",
+    whatsappAria: "Chat with AC Service Salem on WhatsApp",
     whatsappTooltip: "Chat on WhatsApp",
-    callAria: "Call RPS Appliances now",
+    callAria: "Call AC Service Salem now",
     callTooltip: "Call Now",
     mobileCallLabel: "Call Now",
     mobileWhatsappLabel: "WhatsApp",
     whatsappDefaultMessage:
-      "Hello RPS Appliances, I would like to enquire about home AC, refrigerator, washing machine services.",
+      "Hello AC Service Salem, I would like to enquire about home AC, refrigerator, washing machine services.",
     whatsappApplianceMessage: {
-      ac: "Hello RPS Appliances, I would like to enquire about AC service and repair.",
+      ac: "Hello AC Service Salem, I would like to enquire about AC service and repair.",
       refrigerator:
-        "Hello RPS Appliances, I would like to enquire about refrigerator service and repair.",
+        "Hello AC Service Salem, I would like to enquire about refrigerator service and repair.",
       "washing-machine":
-        "Hello RPS Appliances, I would like to enquire about washing machine service and repair.",
+        "Hello AC Service Salem, I would like to enquire about washing machine service and repair.",
     },
   },
   footer: {
@@ -840,7 +840,7 @@ export const en: TranslationDictionary = {
     acService: "AC Service, Repair & Installation",
     fridgeService: "Refrigerator Repair & Cooling",
     washerService: "Washing Machine Repair",
-    copyright: "© {year} RPS Appliances. All rights reserved.",
+    copyright: "© {year} AC Service Salem. All rights reserved.",
     disclaimer:
       "Independent appliance repair service. All third-party brand names belong to their respective owners.",
   },

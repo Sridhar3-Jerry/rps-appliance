@@ -98,11 +98,11 @@ export function buildLocalBusinessSchema() {
     description:
       "24×7 doorstep home appliance service, repair, installation, and maintenance in Salem specializing in air conditioners, refrigerators, and washing machines.",
     url: `${siteUrl}/`,
-    logo: `${siteUrl}/images/rps-logo.png`,
+    logo: `${siteUrl}/images/ac-service-salem.png`,
     image: [
       `${siteUrl}/images/hero-technician.jpg`,
       `${siteUrl}/images/hero-services.jpg`,
-      `${siteUrl}/images/rps-logo.png`,
+      `${siteUrl}/images/ac-service-salem.png`,
     ],
     telephone: BUSINESS_CONFIG.contact.phoneHref,
     ...(hasRealEmail ? { email: BUSINESS_CONFIG.contact.email } : {}),

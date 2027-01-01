@@ -1,16 +1,16 @@
 import { serviceAreas } from "./service-areas";
 
 /**
- * Centralized Business Configuration for RPS Appliances.
+ * Centralized Business Configuration for AC Service Salem.
  *
  * IMPORTANT: Replace all placeholder values below with verified business
  * contact details, address, domain, and service locations before launching
  * to production.
  */
 export const BUSINESS_CONFIG = {
-  name: "RPS Appliances",
-  shortName: "RPS",
-  legalName: "RPS Appliances",
+  name: "AC Service Salem",
+  shortName: "AC Service Salem",
+  legalName: "AC Service Salem",
 
   /** Canonical site URL used for SEO, Open Graph, sitemap.xml, and robots.txt */
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ||

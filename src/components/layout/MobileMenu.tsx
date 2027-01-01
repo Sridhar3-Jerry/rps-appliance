@@ -81,7 +81,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
                 <BrandMark
                   variant="mark"
                   alt={t.common.brandName}
-                  className="h-10 sm:h-11"
+                  className="h-14 sm:h-16"
                 />
               </Link>
               <button

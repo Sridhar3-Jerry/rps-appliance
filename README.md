@@ -1,4 +1,4 @@
-# RPS Appliances
+# AC Service Salem
 
 Responsive, bilingual (English / Tamil) home appliance service and repair website built with Next.js (App Router), TypeScript, Tailwind CSS, Framer Motion, and Lucide React.
 

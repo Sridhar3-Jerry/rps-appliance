@@ -45,8 +45,8 @@ export function ServiceGallery() {
           {services.map((service) => {
             const title = service.request?.[locale] ?? service[locale];
             const message = locale === "ta"
-              ? `வணக்கம் RPS Appliances, எனக்கு “${title}” சேவை தேவை. எப்போது வர முடியும்?`
-              : `Hello RPS Appliances, I need help with ${title}. When is a technician available?`;
+              ? `வணக்கம் AC Service Salem, எனக்கு “${title}” சேவை தேவை. எப்போது வர முடியும்?`
+              : `Hello AC Service Salem, I need help with ${title}. When is a technician available?`;
             return (
               <a key={service.image.src} href={buildWhatsAppUrl(message)}
                 target="_blank" rel="noopener noreferrer"

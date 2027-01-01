@@ -52,22 +52,12 @@ export function Header() {
             aria-label={t.common.brandName}
             className="group flex min-w-0 shrink items-center focus-visible:rounded-xl sm:shrink-0"
           >
-            <span className="inline-flex items-center xl:hidden">
-              <BrandMark
-                variant="mark"
-                priority
-                alt={t.common.brandName}
-                className="h-10 transition-transform duration-200 group-hover:scale-[1.02] sm:h-12"
-              />
-            </span>
-            <span className="hidden items-center xl:inline-flex">
-              <BrandMark
-                variant="full"
-                priority
-                alt={t.common.brandName}
-                className="h-[54px] transition-transform duration-200 group-hover:scale-[1.02]"
-              />
-            </span>
+            <BrandMark
+              variant="mark"
+              priority
+              alt={t.common.brandName}
+              className="h-14 sm:h-16 xl:h-[68px] transition-transform duration-200 group-hover:scale-[1.02]"
+            />
           </Link>
 
           <nav

@@ -62,7 +62,7 @@ export function Footer() {
               <BrandMark
                 variant="full"
                 alt={t.common.brandName}
-                className="h-13 sm:h-14"
+                className="h-36 sm:h-40"
               />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed">

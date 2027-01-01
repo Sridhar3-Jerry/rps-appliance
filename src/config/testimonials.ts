@@ -106,7 +106,7 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
     appliance: "refrigerator",
     rating: 5,
     text: {
-      en: "Our frost-free refrigerator had thick ice piling up at the back panel. RPS Appliances replaced the faulty defrost sensor, cleaned the drain pipe, and explained how to keep airflow clear.",
+      en: "Our frost-free refrigerator had thick ice piling up at the back panel. AC Service Salem replaced the faulty defrost sensor, cleaned the drain pipe, and explained how to keep airflow clear.",
       ta: "பிராஸ்ட்-ஃப்ரீ பிரிட்ஜின் பின்புறத்தில் அதிக ஐஸ் படிந்தது. பழுதான டிஃப்ராஸ்ட் சென்சாரை மாற்றி டிரெயின் குழாயைச் சுத்தம் செய்து பராமரிப்பு ஆலோசனையும் வழங்கினார்கள்.",
     },
     dateLabel: { en: "3 weeks ago", ta: "3 வாரங்களுக்கு முன்" },
@@ -237,7 +237,7 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
     appliance: "washing-machine",
     rating: 5,
     text: {
-      en: "Top-load washing machine showed a door-lock error mid-cycle. RPS diagnosed the sensor switch quickly, replaced it neatly, and tested wash, rinse, and spin cycles before heading out.",
+      en: "Top-load washing machine showed a door-lock error mid-cycle. AC Service Salem diagnosed the sensor switch quickly, replaced it neatly, and tested wash, rinse, and spin cycles before heading out.",
       ta: "டாப்-லோட் வாஷிங் மெஷினில் டோர்-லாக் பிழை காட்டியது. சுவிட்ச் கோளாறை உடனே கண்டறிந்து மாற்றி, அனைத்து சுழற்சிகளையும் இயக்கிச் சோதித்தார்கள்.",
     },
     dateLabel: { en: "3 months ago", ta: "3 மாதங்களுக்கு முன்" },

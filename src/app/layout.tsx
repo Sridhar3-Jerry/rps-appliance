@@ -44,7 +44,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "RPS Appliances Salem | 24×7 AC, Fridge & Washing Machine Service",
+    default: "AC Service Salem | 24×7 AC, Fridge & Washing Machine Service",
     template: "%s",
   },
   description:
@@ -60,8 +60,7 @@ export const metadata: Metadata = {
     email: true,
   },
   keywords: [
-    "RPS Appliances",
-    "RPS Appliances Salem",
+    "AC Service Salem",
     "AC service Salem",
     "AC repair Salem",
     "AC installation Salem",
