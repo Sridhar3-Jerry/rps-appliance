@@ -3,7 +3,7 @@ import { BUSINESS_CONFIG } from "@/config/business";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "AC Service Salem | AC, Refrigerator & Washing Machine Service",
+    name: BUSINESS_CONFIG.name,
     short_name: BUSINESS_CONFIG.name,
     description:
       "24×7 doorstep AC, refrigerator, and washing machine repair, installation, and maintenance service in Salem.",

@@ -21,6 +21,8 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import {
+  isReviewPreview,
+  previewLabel,
   STATIC_TESTIMONIALS,
   getTestimonialsSummary,
 } from "@/config/testimonials";
@@ -411,11 +413,11 @@ export function TestimonialsSection() {
       />
 
       <Container className="relative">
-        {/* Heading & Overall 500+ Rating Summary */}
+        {/* Heading & Overall Rating Summary */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-10">
           <div className="max-w-2xl">
             <SectionHeading
-              eyebrow={copy.eyebrow}
+              eyebrow={isReviewPreview ? previewLabel[locale] : copy.eyebrow}
               title={copy.title}
               subtitle={copy.subtitle}
             />

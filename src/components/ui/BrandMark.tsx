@@ -19,6 +19,8 @@ export function BrandMark({
   const width = isFull ? 1536 : 648;
   const height = isFull ? 1024 : 336;
 
+  const sizes = isFull ? "240px" : "128px";
+
   return (
     <span
       className={cn(
@@ -30,6 +32,7 @@ export function BrandMark({
         <Image
           src={src}
           alt={alt}
+          sizes={sizes}
           width={width}
           height={height}
           priority={priority}
@@ -39,6 +42,7 @@ export function BrandMark({
         <Image
           src={src}
           alt=""
+          sizes={sizes}
           width={width}
           height={height}
           className={cn(

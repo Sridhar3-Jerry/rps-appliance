@@ -4,9 +4,7 @@ import { en } from "@/locales/en";
 import type { ApplianceKey, FaqItem } from "@/types";
 
 export function getSiteUrl(): string {
-  const value = BUSINESS_CONFIG.siteUrl;
-  const url = new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`);
-  return url.origin;
+  return BUSINESS_CONFIG.siteUrl;
 }
 
 interface PageMetadataOptions {
@@ -88,6 +86,10 @@ export function buildWebSiteSchema() {
 
 export function buildLocalBusinessSchema() {
   const siteUrl = getSiteUrl();
+  const hours = BUSINESS_CONFIG.hours.openingHoursSpecification.map((spec) => ({
+    "@type": "OpeningHoursSpecification",
+    ...spec,
+  }));
   const hasRealEmail =
     Boolean(BUSINESS_CONFIG.contact.email) &&
     !BUSINESS_CONFIG.contact.email.endsWith(".example");
@@ -96,7 +98,7 @@ export function buildLocalBusinessSchema() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": `${siteUrl}/#localbusiness`,
-    name: BUSINESS_CONFIG.legalName,
+    name: BUSINESS_CONFIG.name,
     description:
       "24×7 doorstep home appliance service, repair, installation, and maintenance in Salem specializing in air conditioners, refrigerators, and washing machines.",
     url: `${siteUrl}/`,
@@ -110,8 +112,8 @@ export function buildLocalBusinessSchema() {
     ...(hasRealEmail ? { email: BUSINESS_CONFIG.contact.email } : {}),
     address: {
       "@type": "PostalAddress",
-      streetAddress: BUSINESS_CONFIG.address.streetAddress,
-      addressLocality: "Salem",
+      streetAddress: `${BUSINESS_CONFIG.address.streetAddress}, ${BUSINESS_CONFIG.address.neighborhood}`,
+      addressLocality: BUSINESS_CONFIG.address.city,
       addressRegion: BUSINESS_CONFIG.address.region,
       postalCode: BUSINESS_CONFIG.address.postalCode,
       addressCountry: BUSINESS_CONFIG.address.country,
@@ -123,22 +125,9 @@ export function buildLocalBusinessSchema() {
       contactType: "customer service",
       areaServed: BUSINESS_CONFIG.serviceAreas.en,
       availableLanguage: ["English", "Tamil"],
-      hoursAvailable: {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday",
-        ],
-        opens: "00:00",
-        closes: "23:59",
-      },
+      hoursAvailable: hours,
     },
-    openingHoursSpecification: BUSINESS_CONFIG.hours.openingHoursSpecification,
+    openingHoursSpecification: hours,
     knowsLanguage: ["en", "ta"],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
@@ -163,6 +152,7 @@ export function buildBreadcrumbSchema(
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": `${siteUrl}${items[items.length - 1].path}#breadcrumb`,
     itemListElement: items.map((item, idx) => ({
       "@type": "ListItem",
       position: idx + 1,

@@ -13,9 +13,7 @@ export const BUSINESS_CONFIG = {
   legalName: "AC Service Salem",
 
   /** Canonical site URL used for SEO, Open Graph, sitemap.xml, and robots.txt */
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() ||
-    "http://localhost:3000",
+  siteUrl: "https://www.acservicesalem.com",
 
   contact: {
     phoneDisplay: "+91 72004 58846",
@@ -31,6 +29,8 @@ export const BUSINESS_CONFIG = {
 
   address: {
     streetAddress: "45/34, New Trichy Branch Road 1",
+    neighborhood: "Linemedu",
+    city: "Salem",
     locality: "Linemedu, Salem",
     region: "Tamil Nadu",
     postalCode: "636006",

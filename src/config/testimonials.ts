@@ -1,20 +1,21 @@
 import type { Testimonial } from "@/types";
 
-/**
- * Display count shown on the hero rating badge and testimonial summary card.
- * Update this value alongside the customer testimonials below anytime.
- */
-export const TESTIMONIALS_DISPLAY_COUNT = "500+";
+// Add approved customer reviews here. The first entry replaces all local samples.
+const customerReviews: readonly Testimonial[] = [
+  // {
+  //   id: "review-1",
+  //   name: { en: "", ta: "" },
+  //   appliance: "ac", // "ac", "refrigerator" or "washing-machine"
+  //   rating: 5, // Enter the customer's actual rating from 1 to 5.
+  //   text: { en: "", ta: "" },
+  //   dateLabel: { en: "", ta: "" },
+  // },
+];
 
-/**
- * Static customer testimonials displayed in the homepage carousel when live
- * Google Places API credentials are not configured.
- *
- * Replace these sample entries with real customer feedback anytime.
- * The hero average star rating and percentage breakdown are calculated
- * automatically from this list (16×5★ + 4×4★ = 4.8 / 5 average).
- */
-export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
+export const isReviewPreview = process.env.NODE_ENV === "development" && !customerReviews.length;
+export const previewLabel = { en: "Sample reviews", ta: "மாதிரி மதிப்புரைகள்" };
+
+const previewReviews: readonly Testimonial[] = process.env.NODE_ENV === "development" ? [
   {
     id: "karthik-salem",
     name: { en: "Karthik Sundaram", ta: "கார்த்திக் சுந்தரம்" },
@@ -254,7 +255,9 @@ export const STATIC_TESTIMONIALS: readonly Testimonial[] = [
     },
     dateLabel: { en: "3 months ago", ta: "3 மாதங்களுக்கு முன்" },
   },
-];
+] : [];
+
+export const STATIC_TESTIMONIALS = isReviewPreview ? previewReviews : customerReviews;
 
 export interface RatingBreakdownItem {
   stars: number;
@@ -277,7 +280,7 @@ export function getTestimonialsSummary(
     return {
       averageRating: 0,
       totalCount: 0,
-      displayCountLabel: TESTIMONIALS_DISPLAY_COUNT,
+      displayCountLabel: String(totalCount),
       breakdown: [5, 4, 3, 2, 1].map((stars) => ({
         stars,
         count: 0,
@@ -306,7 +309,7 @@ export function getTestimonialsSummary(
   return {
     averageRating,
     totalCount,
-    displayCountLabel: TESTIMONIALS_DISPLAY_COUNT,
+    displayCountLabel: String(totalCount),
     breakdown,
   };
 }

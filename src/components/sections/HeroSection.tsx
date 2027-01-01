@@ -32,6 +32,7 @@ import { ButtonLink, ShineButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { GoogleRatingBadge } from "@/components/ui/GoogleRatingBadge";
 import { HeroFilm } from "@/components/ui/HeroFilm";
+import { STATIC_TESTIMONIALS } from "@/config/testimonials";
 import { TestimonialsRatingBadge } from "@/components/ui/TestimonialsRatingBadge";
 import { AirflowBackground } from "@/components/ui/MotionPrimitives";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
@@ -165,7 +166,7 @@ export function HeroSection({ googleReviews = null }: HeroSectionProps) {
             {googleReviews && googleReviews.totalReviewCount > 0 ? (
               <GoogleRatingBadge data={googleReviews} />
             ) : (
-              <TestimonialsRatingBadge />
+              STATIC_TESTIMONIALS.length > 0 && <TestimonialsRatingBadge />
             )}
 
             <motion.p

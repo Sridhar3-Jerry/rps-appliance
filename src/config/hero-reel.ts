@@ -164,8 +164,8 @@ export const HERO_REEL_SCENES: readonly HeroReelScene[] = [
     orientation: "landscape",
     icon: "shield",
     tag: {
-      en: "4.8★ • 500+ Customers",
-      ta: "4.8★ • 500+ வாடிக்கையாளர்கள்",
+      en: "Doorstep Service",
+      ta: "வீட்டு வாசல் சேவை",
     },
     title: {
       en: "Transparent Diagnosis First",

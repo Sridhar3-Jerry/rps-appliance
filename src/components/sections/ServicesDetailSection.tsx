@@ -211,17 +211,132 @@ export function ServicesDetailSection({
                   &larr; {t.common.viewAllServices}
                 </Link>
                 <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+                  <div className="flex min-w-0 flex-col lg:order-last lg:col-span-7">
+                    <p className="font-semibold text-[var(--brand-primary)]">
+                      {section.eyebrow} &middot;{" "}
+                      {locale === "ta" ? "சேலம்" : "Salem"}
+                    </p>
+                    <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+                      {section.title}
+                    </h1>
+                    <p className="mt-4 leading-relaxed text-[var(--text-secondary)]">
+                      {section.description}
+                    </p>
+
+                    <div className="mt-6 flex flex-wrap gap-2.5">
+                      <ShineButtonLink
+                        href={`/contact?appliance=${section.id}`}
+                        variant="primary"
+                        size="md"
+                        onClick={() =>
+                          trackEvent("cta_click", {
+                            location: "services_section_book",
+                            appliance: section.id,
+                          })
+                        }
+                      >
+                        <span>{t.common.bookService}</span>
+                        <ArrowRight
+                          className="h-4 w-4 transition-transform group-hover/btn:translate-x-1"
+                          aria-hidden="true"
+                        />
+                      </ShineButtonLink>
+                      <ButtonLink
+                        href={sectionWaUrl}
+                        external
+                        variant="whatsapp"
+                        size="md"
+                        onClick={() =>
+                          trackWhatsAppClick("services_section", section.id)
+                        }
+                      >
+                        <WhatsAppIcon className="h-4 w-4" />
+                        <span>{t.servicesPage.whatsappServiceCta}</span>
+                      </ButtonLink>
+                    </div>
+
+                    <h2 className="sr-only">{t.nav.services}</h2>
+                    <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      {section.offerings.map((offering, offerIdx) => {
+                        const offerWaUrl = buildWhatsAppUrl(
+                          buildServiceWhatsAppMessage(
+                            t.appliances[section.id],
+                            offering.title,
+                            locale,
+                          ),
+                        );
+                        return (
+                          <div
+                            key={offering.serviceType}
+                            id={offering.serviceType}
+                            className="scroll-mt-28"
+                          >
+                            <AnimatedCard
+                              delay={Math.min(offerIdx * 0.06, 0.24)}
+                              radius="1.25rem"
+                              innerClassName="flex h-full flex-col p-5"
+                            >
+                              <h3 className="text-base font-extrabold text-[var(--text-primary)]">
+                                {offering.title}
+                              </h3>
+                              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
+                                {offering.description}
+                              </p>
+                              <div className="mt-auto flex items-center gap-2 pt-5">
+                                <ButtonLink
+                                  href={`/contact?appliance=${section.id}&serviceType=${offering.serviceType}`}
+                                  variant="outline"
+                                  size="sm"
+                                  className="flex-1 justify-between"
+                                >
+                                  <span>{offering.cta}</span>
+                                  <ArrowRight
+                                    className="h-3.5 w-3.5 shrink-0 transition-transform group-hover/btn:translate-x-0.5"
+                                    aria-hidden="true"
+                                  />
+                                </ButtonLink>
+                                <a
+                                  href={offerWaUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={() =>
+                                    trackWhatsAppClick(
+                                      "services_offering",
+                                      section.id,
+                                      offering.serviceType,
+                                    )
+                                  }
+                                  aria-label={`${t.servicesPage.whatsappServiceCta}: ${offering.title}`}
+                                  className="btn-cta-sheen inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--whatsapp-accessible)] text-white shadow-xs transition-all hover:bg-[var(--whatsapp-accessible-hover)] hover:-translate-y-0.5 active:scale-95"
+                                >
+                                  <WhatsAppIcon className="h-4 w-4" />
+                                </a>
+                              </div>
+                            </AnimatedCard>
+                          </div>
+                        );
+                      })}
+                    </div>
+                    <nav aria-label={t.servicesPage.quickNavLabel} className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+                      {t.servicesPage.sections.filter(({ id }) => id !== section.id).map(({ id, eyebrow }) => (
+                        <Link key={id} href={`/services/${id}`} className="inline-flex min-h-11 items-center font-semibold text-[var(--brand-primary)] hover:underline">
+                          {eyebrow} &rarr;
+                        </Link>
+                      ))}
+                    </nav>
+                  </div>
                   <motion.div
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={MOTION_VIEWPORT}
                     transition={{ duration: 0.5, ease: MOTION_EASE }}
-                    className="flex flex-col gap-5 lg:col-span-5"
+                    className="flex min-w-0 flex-col gap-5 lg:col-span-5"
                   >
                     <SpotlightCard radius="1.5rem">
                       <div className="group relative aspect-[4/3] w-full overflow-hidden bg-[var(--bg-elevated)]">
                         <Image
                           src={section.image}
+                          priority
                           alt={section.imageAlt}
                           fill
                           sizes="(max-width: 1024px) 100vw, 42vw"
@@ -280,112 +395,6 @@ export function ServicesDetailSection({
                     <ApplianceVideoStrip appliance={section.id} />
                   </motion.div>
 
-                  <div className="order-first flex flex-col lg:order-last lg:col-span-7">
-                    <p className="font-semibold text-[var(--brand-primary)]">
-                      {section.eyebrow} &middot;{" "}
-                      {locale === "ta" ? "சேலம்" : "Salem"}
-                    </p>
-                    <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-                      {section.title}
-                    </h1>
-                    <p className="mt-4 leading-relaxed text-[var(--text-secondary)]">
-                      {section.description}
-                    </p>
-
-                    <div className="mt-6 flex flex-wrap gap-2.5">
-                      <ShineButtonLink
-                        href={`/contact?appliance=${section.id}`}
-                        variant="primary"
-                        size="md"
-                        onClick={() =>
-                          trackEvent("cta_click", {
-                            location: "services_section_book",
-                            appliance: section.id,
-                          })
-                        }
-                      >
-                        <span>{t.common.bookService}</span>
-                        <ArrowRight
-                          className="h-4 w-4 transition-transform group-hover/btn:translate-x-1"
-                          aria-hidden="true"
-                        />
-                      </ShineButtonLink>
-                      <ButtonLink
-                        href={sectionWaUrl}
-                        external
-                        variant="whatsapp"
-                        size="md"
-                        onClick={() =>
-                          trackWhatsAppClick("services_section", section.id)
-                        }
-                      >
-                        <WhatsAppIcon className="h-4 w-4" />
-                        <span>{t.servicesPage.whatsappServiceCta}</span>
-                      </ButtonLink>
-                    </div>
-
-                    <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      {section.offerings.map((offering, offerIdx) => {
-                        const offerWaUrl = buildWhatsAppUrl(
-                          buildServiceWhatsAppMessage(
-                            t.appliances[section.id],
-                            offering.title,
-                            locale,
-                          ),
-                        );
-                        return (
-                          <div
-                            key={offering.serviceType}
-                            id={offering.serviceType}
-                            className="scroll-mt-28"
-                          >
-                            <AnimatedCard
-                              delay={Math.min(offerIdx * 0.06, 0.24)}
-                              radius="1.25rem"
-                              innerClassName="flex h-full flex-col p-5"
-                            >
-                              <h2 className="text-base font-extrabold text-[var(--text-primary)]">
-                                {offering.title}
-                              </h2>
-                              <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                                {offering.description}
-                              </p>
-                              <div className="mt-auto flex items-center gap-2 pt-5">
-                                <ButtonLink
-                                  href={`/contact?appliance=${section.id}&serviceType=${offering.serviceType}`}
-                                  variant="outline"
-                                  size="sm"
-                                  className="flex-1 justify-between"
-                                >
-                                  <span>{offering.cta}</span>
-                                  <ArrowRight
-                                    className="h-3.5 w-3.5 shrink-0 transition-transform group-hover/btn:translate-x-0.5"
-                                    aria-hidden="true"
-                                  />
-                                </ButtonLink>
-                                <a
-                                  href={offerWaUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  onClick={() =>
-                                    trackWhatsAppClick(
-                                      "services_offering",
-                                      section.id,
-                                      offering.serviceType,
-                                    )
-                                  }
-                                  aria-label={`${t.servicesPage.whatsappServiceCta}: ${offering.title}`}
-                                  className="btn-cta-sheen inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--whatsapp-accessible)] text-white shadow-xs transition-all hover:bg-[var(--whatsapp-accessible-hover)] hover:-translate-y-0.5 active:scale-95"
-                                >
-                                  <WhatsAppIcon className="h-4 w-4" />
-                                </a>
-                              </div>
-                            </AnimatedCard>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
                 </div>
               </Container>
             </section>

@@ -17,7 +17,7 @@ Strictly AC, refrigerator, and washing machine service, repair, installation, an
 
 Update `src/config/business.ts` with verified business information:
 
-- Canonical URLs use Vercel’s `VERCEL_PROJECT_PRODUCTION_URL` by default. Set `NEXT_PUBLIC_SITE_URL` to the preferred HTTPS origin to override it or deploy elsewhere. Rebuild after changing domains.
+- Canonical origin is fixed to `https://www.acservicesalem.com` in `src/config/business.ts`, including on preview builds.
 - `contact.phoneDisplay`, `contact.phoneHref`
 - `contact.whatsappDisplay`, `contact.whatsappNumber` (digits only with country code)
 - `contact.email`

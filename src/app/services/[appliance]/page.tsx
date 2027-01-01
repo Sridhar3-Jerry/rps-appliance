@@ -26,11 +26,11 @@ async function getService(params: Props["params"]) {
 export async function generateMetadata({ params }: Props) {
   const section = await getService(params);
   const descriptions = {
-    ac: "Book split or window AC service in Salem for weak cooling, water leaks or unusual noise. Ask about cleaning, installation, shifting and gas refills.",
+    ac: "Book split or window AC repair in Salem for weak cooling, water leaks or unusual noise. Ask about cleaning, installation, shifting and gas refills.",
     refrigerator:
-      "Fridge not cooling or building up ice? Book refrigerator service in Salem for cooling checks, compressor faults, gas leaks and door seal problems.",
+      "Fridge not cooling or building up ice? Book refrigerator repair in Salem for cooling checks, compressor faults, gas leaks and door seal problems.",
     "washing-machine":
-      "Book washing machine repair in Salem for drainage, spin or leakage problems. We service front-load, top-load and semi-automatic machines.",
+      "Arrange washing machine repair in Salem for drainage, spin or leakage problems. We service front-load, top-load and semi-automatic machines.",
   };
   return buildPageMetadata({
     path: `/services/${section.id}`,
@@ -56,6 +56,8 @@ export default async function ServicePage({ params }: Props) {
     "@id": `${url}#service`,
     url,
     name: section.title,
+    serviceType: section.eyebrow,
+    mainEntityOfPage: url,
     description: section.description,
     image: getSiteUrl() + section.image,
     provider: { "@id": `${getSiteUrl()}/#localbusiness` },

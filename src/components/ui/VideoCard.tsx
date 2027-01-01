@@ -178,7 +178,7 @@ export function VideoCard({
             <video
               ref={videoRef}
               src={video.src}
-              preload="auto"
+              preload="metadata"
               muted
               playsInline
               tabIndex={-1}

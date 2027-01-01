@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import {
+  isReviewPreview,
+  previewLabel,
   STATIC_TESTIMONIALS,
   getTestimonialsSummary,
 } from "@/config/testimonials";
@@ -17,13 +19,12 @@ interface TestimonialsRatingBadgeProps {
 }
 
 /**
- * Hero summary badge displaying the overall average star rating across 500+
- * customers. Smoothly scrolls to #testimonials.
+ * Hero summary badge displaying the overall average star rating from published feedback. Smoothly scrolls to #testimonials.
  */
 export function TestimonialsRatingBadge({
   className,
 }: TestimonialsRatingBadgeProps) {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const { averageRating, totalCount, displayCountLabel } =
     getTestimonialsSummary(STATIC_TESTIMONIALS);
 
@@ -43,7 +44,7 @@ export function TestimonialsRatingBadge({
         onClick={() =>
           trackEvent("cta_click", { location: "hero_testimonials_badge" })
         }
-        aria-label={`${averageRating.toFixed(1)} ${t.home.testimonials.outOfLabel} (${displayCountLabel}) — ${t.home.testimonials.viewAllCta}`}
+        aria-label={isReviewPreview ? previewLabel[locale] : `${averageRating.toFixed(1)} ${t.home.testimonials.outOfLabel} (${displayCountLabel}) — ${t.home.testimonials.viewAllCta}`}
         className="glow-border-shell glow-border-shell-active group block [--card-radius:1rem] hover:-translate-y-0.5"
       >
         <div className="spotlight-inner flex items-center justify-between gap-2.5 rounded-[calc(1rem-1px)] bg-[var(--bg-card)] px-3 py-2.5 shadow-[var(--shadow-card)] sm:justify-start sm:gap-3 sm:px-4">
@@ -65,7 +66,7 @@ export function TestimonialsRatingBadge({
             <div className="flex min-w-0 flex-col leading-tight">
               <StarRating rating={averageRating} size="sm" shine stagger />
               <span className="mt-0.5 text-[0.72rem] font-semibold leading-snug text-[var(--text-secondary)]">
-                {t.home.testimonials.reviewsCountLabel.replace(
+                {isReviewPreview ? previewLabel[locale] : t.home.testimonials.reviewsCountLabel.replace(
                   "{count}",
                   displayCountLabel
                 )}

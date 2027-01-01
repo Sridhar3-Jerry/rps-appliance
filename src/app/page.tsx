@@ -9,6 +9,7 @@ import { ProblemSelectorSection } from "@/components/sections/ProblemSelectorSec
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { ServiceCardsSection } from "@/components/sections/ServiceCardsSection";
 import { ServiceVideosSection } from "@/components/sections/ServiceVideosSection";
+import { STATIC_TESTIMONIALS } from "@/config/testimonials";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { WhyChooseSection } from "@/components/sections/WhyChooseSection";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -40,6 +41,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <link rel="preload" as="image" href="/images/ac-service-salem.jpg" fetchPriority="high" />
       <JsonLd data={faqSchema} />
       <HeroSection googleReviews={googleReviews} />
       <ServiceCardsSection />
@@ -51,7 +53,7 @@ export default async function HomePage() {
       {hasGoogleReviews ? (
         <GoogleReviewsSection data={googleReviews} />
       ) : (
-        <TestimonialsSection />
+        STATIC_TESTIMONIALS.length > 0 && <TestimonialsSection />
       )}
       <BrandsSection />
       <FaqSection />

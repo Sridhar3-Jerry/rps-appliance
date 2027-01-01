@@ -12,7 +12,8 @@ export function HeroFilm() {
     if (!video) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let resume = !reducedMotion.matches;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    let resume = !reducedMotion.matches && !connection?.saveData;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) {
         if (!video.paused) {
@@ -34,8 +35,8 @@ export function HeroFilm() {
       <video
         ref={ref}
         className="relative block aspect-square w-full rounded-[calc(1.75rem-1px)] bg-[#07101f] object-contain shadow-[var(--shadow-elevated)]"
-        src="/videos/rps-hero.mp4"
-        poster="/images/rps-hero.jpg"
+        src="/videos/ac-service-salem.mp4"
+        poster="/images/ac-service-salem.jpg"
         aria-label={locale === "ta" ? "AC Service Salem வீட்டு உபயோகப் பொருள் சேவைகள்" : "AC Service Salem service film"}
         width={720}
         height={720}

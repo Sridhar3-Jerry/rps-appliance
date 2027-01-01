@@ -7,7 +7,7 @@ export const en: TranslationDictionary = {
     home: {
       title: "AC Service Salem | 24×7 AC, Fridge & Washing Machine Repair",
       description:
-        "24×7 doorstep AC, refrigerator, and washing machine repair, installation & gas refill service in Salem. Call or WhatsApp +91 72004 58846.",
+        "Book doorstep AC, refrigerator and washing machine repair in Salem, Tamil Nadu. Call or WhatsApp +91 72004 58846 for service around the clock.",
     },
     services: {
       title: "Appliance Repair & Installation | AC Service Salem",
@@ -17,12 +17,12 @@ export const en: TranslationDictionary = {
     about: {
       title: "About AC Service Salem | Our Appliance Repair Team",
       description:
-        "Meet AC Service Salem. Learn how we inspect appliance faults, explain repair options and arrange doorstep service.",
+        "Meet the AC Service Salem team in Linemedu, Tamil Nadu. Learn how technicians diagnose faults and explain repair options before starting work.",
     },
     contact: {
       title: "Contact AC Service Salem | Book a Doorstep Visit",
       description:
-        "Call or WhatsApp +91 72004 58846 for AC, fridge or washing machine service in Salem. Find our address or send a service enquiry online.",
+        "Call or WhatsApp +91 72004 58846 for AC, fridge or washing machine service in Salem. Find our Linemedu address or request a doorstep visit.",
     },
   },
   common: {
@@ -74,8 +74,8 @@ export const en: TranslationDictionary = {
   home: {
     hero: {
       eyebrow: "Doorstep Appliance Service & Repair",
-      title: "Your Appliances Deserve",
-      titleHighlight: "Expert Care.",
+      title: "Appliance Repair",
+      titleHighlight: "in Salem",
       subtitle:
         "Professional AC, refrigerator and washing machine repair services at your doorstep.",
       primaryCta: "Call Now",
@@ -89,7 +89,7 @@ export const en: TranslationDictionary = {
         "Convenient doorstep visits scheduled on call or WhatsApp",
       ],
       imageAlt:
-        "AC Service Salem technician inspecting a modern white wall-mounted split air conditioner in a bright home living room",
+        "Technician checking the filter of a wall-mounted split AC",
       badgeTitle: "Doorstep Diagnostics",
       badgeSubtitle: "Clear check before any repair",
       floatingChips: {
@@ -100,7 +100,7 @@ export const en: TranslationDictionary = {
     },
     services: {
       eyebrow: "Our Specialized Services",
-      title: "Focused Care for Three Essential Home Appliances",
+      title: "AC, Refrigerator and Washing Machine Services",
       subtitle:
         "Instead of spreading thin across every gadget, we concentrate strictly on AC, refrigerator, and washing machine service and repair.",
       commonLabel: "Common problems we fix",
@@ -126,7 +126,7 @@ export const en: TranslationDictionary = {
           ],
           image: "/images/service-ac.jpg",
           imageAlt:
-            "Technician cleaning and checking a wall-mounted split air conditioner with manifold gauges",
+            "Technician checking the filter of a wall-mounted split AC",
           cta: "Book AC Service",
         },
         {
@@ -148,7 +148,7 @@ export const en: TranslationDictionary = {
           ],
           image: "/images/service-refrigerator.jpg",
           imageAlt:
-            "Technician inspecting a stainless-steel double-door refrigerator cooling vent and door seal",
+            "Technician checking an open refrigerator in a kitchen",
           cta: "Book Fridge Service",
         },
         {
@@ -170,7 +170,7 @@ export const en: TranslationDictionary = {
           ],
           image: "/images/service-washing-machine.jpg",
           imageAlt:
-            "Technician servicing a front-load white washing machine drum and drainage filter",
+            "Technician inspecting the drain filter on a front-loading washing machine",
           cta: "Book Washer Service",
         },
       ],
@@ -494,14 +494,14 @@ export const en: TranslationDictionary = {
   servicesPage: {
     hero: {
       eyebrow: "Service & Repair Catalog",
-      title: "Dedicated Service for AC, Refrigerator & Washing Machine",
+      title: "Appliance Repair and Installation in Salem",
       subtitle:
         "Browse routine servicing, troubleshooting, and installation options below, or jump straight to WhatsApp with your appliance preselected.",
       primaryCta: "Book a Service",
       secondaryCta: "Call Now",
       whatsappCta: "Chat on WhatsApp",
       imageAlt:
-        "AC Service Salem technician inspecting a stainless-steel refrigerator with a multimeter beside a washing machine",
+        "Technician inspecting an open refrigerator beside a washing machine",
       badgeTitle: "Root-Cause Inspection",
       badgeSubtitle: "AC, Refrigerator & Washer",
     },
@@ -511,12 +511,12 @@ export const en: TranslationDictionary = {
       {
         id: "ac",
         eyebrow: "Air Conditioner Services",
-        title: "AC Service, Repair, Gas Refill & Installation",
+        title: "AC Repair, Installation and Service in Salem",
         description:
           "From seasonal coil cleaning and accurate leak checks to safe wall-bracket installations and shifting, we service both split and window AC systems.",
         image: "/images/service-ac.jpg",
         imageAlt:
-          "Technician performing split air conditioner maintenance and gauge inspection",
+          "Technician checking the filter of a wall-mounted split AC",
         secondaryImage: "/images/ac-installation.jpg",
         secondaryImageAlt:
           "HVAC technician installing an outdoor split AC condenser unit on exterior wall brackets",
@@ -563,12 +563,12 @@ export const en: TranslationDictionary = {
       {
         id: "refrigerator",
         eyebrow: "Refrigerator Services",
-        title: "Refrigerator Cooling, Compressor Repair & Maintenance",
+        title: "Refrigerator Repair and Maintenance in Salem",
         description:
           "Whether your refrigerator is barely cooling, over-freezing fresh food, or cycling noisily, we diagnose single-door, double-door, and frost-free units systematically.",
         image: "/images/service-refrigerator.jpg",
         imageAlt:
-          "Technician inspecting a stainless-steel double-door refrigerator cooling vent and rubber seal",
+          "Technician checking an open refrigerator in a kitchen",
         commonIssuesTitle: "Common refrigerator problems we inspect",
         commonIssues: [
           "Fridge not cooling while freezer stays cold (or neither cools)",
@@ -612,12 +612,12 @@ export const en: TranslationDictionary = {
       {
         id: "washing-machine",
         eyebrow: "Washing Machine Services",
-        title: "Washing Machine Service, Drainage & General Repairs",
+        title: "Washing Machine Repair and Service in Salem",
         description:
           "We service front-load, top-load, and semi-automatic washing machines to resolve drainage blockages, water leaks, drum noise, and incomplete wash cycles.",
         image: "/images/service-washing-machine.jpg",
         imageAlt:
-          "Technician inspecting the drum and bottom drainage hatch of a front-load washing machine",
+          "Technician inspecting the drain filter on a front-loading washing machine",
         commonIssuesTitle: "Common washing machine problems we inspect",
         commonIssues: [
           "Water not draining out after a wash or rinse cycle",
@@ -662,12 +662,12 @@ export const en: TranslationDictionary = {
   },
   aboutPage: {
     hero: {
-      eyebrow: "About AC Service Salem",
-      title: "Practical Appliance Care Built on Honesty and Craft",
+      eyebrow: "Our Team",
+      title: "About AC Service Salem",
       subtitle:
         "We focus exclusively on air conditioners, refrigerators, and washing machines — helping households keep essential appliances running safely and reliably.",
       imageAlt:
-        "Two smiling uniformed AC Service Salem technicians standing in a clean service workshop",
+        "Two technicians in navy uniforms at the appliance workshop",
       badgeTitle: "Focused Specialists",
       badgeSubtitle: "Transparent doorstep service",
     },
@@ -738,11 +738,11 @@ export const en: TranslationDictionary = {
   contactPage: {
     hero: {
       eyebrow: "Contact Us",
-      title: "Book Your Appliance Service Today",
+      title: "Book Appliance Service in Salem",
       subtitle:
         "Tell us your appliance problem using the form below to open a prefilled WhatsApp message, or call our service team directly.",
       imageAlt:
-        "Friendly AC Service Salem service technician speaking on a smartphone beside a dark-blue tool bag",
+        "Technician taking a phone call beside his tool bag",
       badgeTitle: "Direct Service Support",
       badgeSubtitle: "English & Tamil assistance",
     },
