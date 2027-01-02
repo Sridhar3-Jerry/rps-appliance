@@ -445,8 +445,10 @@ html[lang="ta"] .fluid-h3 {
   }
 }
 
-html {
-  scroll-padding-bottom: calc(8rem + env(safe-area-inset-bottom));
+@media (width < 64rem) {
+  html {
+    scroll-padding-bottom: calc(8rem + env(safe-area-inset-bottom));
+  }
 }
 
 /* Accessible focus outlines */

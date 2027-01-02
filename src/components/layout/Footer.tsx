@@ -26,7 +26,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
-      <Container className="pt-10 pb-[calc(9rem+env(safe-area-inset-bottom))] sm:pt-16">
+      <Container className="pt-10 pb-[calc(9rem+env(safe-area-inset-bottom))] sm:pt-16 lg:pb-16">
         <div className="mb-10 flex flex-col items-center gap-5 rounded-2xl bg-gradient-to-r from-[#0b3582] to-[#0957c7] px-5 py-6 text-center text-white sm:px-8 md:flex-row md:justify-between md:text-left">
           <div className="flex flex-col items-center gap-3 md:flex-row md:gap-5">
             <Clock aria-hidden="true" className="h-12 w-12 shrink-0 rounded-full bg-white/15 p-2.5" />
