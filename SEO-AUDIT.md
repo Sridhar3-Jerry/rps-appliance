@@ -1,8 +1,42 @@
-# AC Service Salem SEO audit
+﻿# AC Service Salem SEO audit
 
 2 January 2027 · [Production site](https://www.acservicesalem.com/) · Next.js 15.5.31
 
 The live checks describe the site before deployment. The changes and regression tests describe the local production build. No deployment or Search Console account changes were made.
+
+## Primary Google search phrases
+
+The local production HTML checks in `scripts/check-seo.mjs` cover these placements.
+
+| Search phrase | Page | Placement |
+| --- | --- | --- |
+| ac service salem | / | Existing page title |
+| ac repair salem | /ac-service-salem | Page title |
+| ac service in salem | /ac-service-salem | Main heading and page title |
+| ac repair near me | / | Booking FAQ with instructions for checking local availability |
+| split ac service salem | /ac-service-salem | Introduction |
+| ac gas refill salem | /ac-service-salem | Gas refill heading |
+| ac jet wash salem | /ac-service-salem | Cleaning description |
+| ac installation salem | /ac-service-salem | Installation heading |
+| ac water leakage repair salem | /ac-service-salem | Repair description |
+| fridge repair salem | /fridge-repair-salem | Page title |
+| washing machine repair salem | /washing-machine-repair-salem | Page title |
+
+The five AC service phrases use “in Salem” in the visible copy.
+
+After deployment, inspect all four URLs in Search Console and track impressions and clicks for each query. The HTML checks do not establish indexing or rankings.
+
+## Local SEO rollout
+
+Submit https://www.acservicesalem.com/sitemap.xml after deployment. It lists the seven canonical URLs below. The public robots policy allows the site and excludes /api/. Each appliance page has three FAQs drawn from the same English or Tamil translations as its FAQPage data.
+
+| Permanent redirect (308) | Canonical destination |
+| --- | --- |
+| /services/ac | /ac-service-salem |
+| /services/refrigerator | /fridge-repair-salem |
+| /services/washing-machine | /washing-machine-repair-salem |
+
+Check the redirects again on the deployed host. Inspect the homepage and three destinations in Search Console. Confirm the supplied coordinates, technician certification and response times against actual operations before publishing.
 
 ## Highest priorities
 
@@ -15,18 +49,18 @@ The live checks describe the site before deployment. The changes and regression 
 - All seven public pages returned 200, with unique titles and descriptions, one H1 each, self-referencing production canonicals and no observed noindex directive. No old business name appeared in the page HTML. Each of the seven social image URLs responded successfully.
 - The crawl found 46 distinct same-site destinations including query strings and fragments. Page and anchor targets resolved. Booking query URLs responded successfully. The audit did not send enquiries, make calls, contact WhatsApp or validate the recipient behind third-party links.
 - HTTP www and HTTPS apex home requests redirected permanently to HTTPS www. The apex AC route retained its path. The trailing slash on /services/ redirected to /services. An unknown service returned 404 with noindex as expected. Existing domain redirects are handled outside this codebase. Keep them in place.
-- [Sitemap](https://www.acservicesalem.com/sitemap.xml) and [robots file](https://www.acservicesalem.com/robots.txt) returned 200. The sitemap listed exactly the seven canonical pages. Robots allowed crawling and linked to the correct sitemap. No changes were needed to those generators.
+- [Sitemap](https://www.acservicesalem.com/sitemap.xml) and [robots file](https://www.acservicesalem.com/robots.txt) returned 200. The sitemap listed exactly the seven canonical pages. Robots allowed crawling and linked to the correct sitemap. This baseline predates the service URL migration.
 - The live URL was correct, but builds previously depended on environment settings and could fall back to localhost. The preferred origin now comes from the fixed www URL in `src/config/business.ts`. The former environment override is retired. Protect nonpublic previews at the hosting layer.
 
 ## Page changes
 
 | Route | Search intent and implementation |
 | --- | --- |
-| / | Replaced a generic headline with appliance repair in Salem. The description identifies Tamil Nadu, appliances and contact options. |
+| / | Restored “Your Appliances Deserve Expert Care.” The page title retains AC Service Salem and the description identifies Tamil Nadu, appliances and contact options. |
 | /services | Local repair and installation heading, appliance navigation and direct links to individual offerings. |
-| /services/ac | AC service, cooling faults, installation and repair. Links to the other two appliance categories. |
-| /services/refrigerator | Refrigerator repair, cooling symptoms and maintenance. Links to AC and washing machine services. |
-| /services/washing-machine | Washing machine service, drainage, spin and leak enquiries. Links to AC and refrigerator services. |
+| /ac-service-salem | AC service, cooling faults, installation and repair. Links to the other two appliance categories. |
+| /fridge-repair-salem | Refrigerator repair, cooling symptoms and maintenance. Links to AC and washing machine services. |
+| /washing-machine-repair-salem | Washing machine service, drainage, spin and leak enquiries. Links to AC and refrigerator services. |
 | /about | Identifies the team and Linemedu location. Describes the diagnostic process. |
 | /contact | Local booking, phone and WhatsApp. Appliance query variants canonicalize to /contact. |
 
@@ -34,12 +68,12 @@ Existing distinct titles were retained where appropriate. All seven descriptions
 
 ## Structured data and branding
 
-- WebSite and LocalBusiness share a publisher reference on the canonical origin. LocalBusiness now includes Linemedu in the street address and reuses typed opening hours for both the business and contact point. Service records include service type, page URL, provider, coverage and offering references. BreadcrumbList identifiers follow the page URLs. No unsupported schema was added for ratings.
-- The application manifest, site name and Open Graph identity use AC Service Salem. The generated icon link points to a 256 × 256 PNG. The local icon and manifest returned 200. Open Graph and large-image Twitter cards have page-specific text and images. Social platforms may crop the existing photographs differently.
+- WebSite and HVACBusiness share a publisher reference on the canonical origin. HVACBusiness includes the supplied coordinates, Linemedu in the street address and reuses typed opening hours for both the business and contact point. Service records include service type, page URL, provider, coverage and offering references. BreadcrumbList identifiers follow the page URLs. No unsupported schema was added for ratings.
+- The application manifest, site name and Open Graph identity use AC Service Salem. The generated icon link points to a 192 × 192 PNG with the original brand artwork. Apple devices use a 180 × 180 PNG. The ICO includes 48, 96 and 192 px sizes. The local icon and manifest returned 200. Open Graph and large-image Twitter cards have page-specific text and images. Social platforms may crop the existing photographs differently.
 - Obsolete public RPS logos were removed and the film and poster were renamed. Browser preference keys, consent events and internal identifiers were retained for compatibility. The video content itself was not re-edited or audited frame by frame.
 - Tamil remains a client-side language switch on the same URLs. English is the default indexed HTML. No invented Tamil URL or hreflang target was added. Independently indexable Tamil pages would require localized routes and rendered metadata.
 
-## Performance and validation
+## Earlier performance and validation baseline
 
 The homepage preloads the film poster. Data Saver users with a supporting browser can start the video manually. The film remains about 10.2 MB and normal autoplay remains enabled. Video thumbnails request metadata before seeking. Seeking may still transfer video bytes. Service images have earlier loading priority and the logo requests are sized to their display area. Consider smaller video encodes if mobile field data shows continued constraints.
 

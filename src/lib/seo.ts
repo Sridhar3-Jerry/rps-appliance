@@ -1,7 +1,8 @@
+import { servicePaths } from "@/config/service-paths";
 import type { Metadata } from "next";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { en } from "@/locales/en";
-import type { ApplianceKey, FaqItem } from "@/types";
+import type { ApplianceKey } from "@/types";
 
 export function getSiteUrl(): string {
   return BUSINESS_CONFIG.siteUrl;
@@ -10,7 +11,7 @@ export function getSiteUrl(): string {
 interface PageMetadataOptions {
   title: string;
   description: string;
-  path: "/" | "/services" | "/about" | "/contact" | `/services/${ApplianceKey}`;
+  path: "/" | "/services" | "/about" | "/contact" | (typeof servicePaths)[ApplianceKey];
   keywords?: string[];
   ogImage?: string;
   ogImageAlt?: string;
@@ -29,7 +30,8 @@ export function buildPageMetadata({
   const absoluteImage = `${siteUrl}${ogImage}`;
 
   return {
-    title,
+    // Existing page titles already include the brand or a service-specific suffix.
+    title: { absolute: title },
     description,
     ...(keywords && keywords.length > 0 ? { keywords } : {}),
     alternates: {
@@ -96,12 +98,13 @@ export function buildLocalBusinessSchema() {
 
   return {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": "HVACBusiness",
     "@id": `${siteUrl}/#localbusiness`,
     name: BUSINESS_CONFIG.name,
     description:
       "24×7 doorstep home appliance service, repair, installation, and maintenance in Salem specializing in air conditioners, refrigerators, and washing machines.",
-    url: `${siteUrl}/`,
+    url: siteUrl,
+    geo: { "@type": "GeoCoordinates", ...BUSINESS_CONFIG.geo },
     logo: `${siteUrl}/images/ac-service-salem.png`,
     image: [
       `${siteUrl}/images/hero-technician.jpg`,
@@ -136,9 +139,9 @@ export function buildLocalBusinessSchema() {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          "@id": `${siteUrl}/services/${section.id}#service`,
+          "@id": `${siteUrl}${servicePaths[section.id]}#service`,
           name: section.title,
-          url: `${siteUrl}/services/${section.id}`,
+          url: `${siteUrl}${servicePaths[section.id]}`,
         },
       })),
     },
@@ -158,21 +161,6 @@ export function buildBreadcrumbSchema(
       position: idx + 1,
       name: item.name,
       item: `${siteUrl}${item.path}`,
-    })),
-  };
-}
-
-export function buildFaqSchema(items: FaqItem[]) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: items.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
-      },
     })),
   };
 }

@@ -40,6 +40,7 @@ export const BUSINESS_CONFIG = {
   },
 
   serviceAreas,
+  geo: { latitude: 11.6521, longitude: 78.1589 },
 
   hours: {
     /** Opening hours formatted for schema.org LocalBusiness */

@@ -44,7 +44,22 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: en.meta.home.title,
+  title: { default: en.meta.home.title, template: "%s | AC Service Salem" },
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: en.meta.home.title,
+    description: en.meta.home.description,
+    url: "/",
+    siteName: BUSINESS_CONFIG.name,
+    locale: "en_IN",
+    type: "website",
+    images: [{ url: "/images/hero-technician.jpg", alt: en.home.hero.imageAlt }],
+  },
+  icons: {
+    icon: { url: "/icon.png", sizes: "192x192", type: "image/png" },
+    shortcut: "/favicon.ico",
+    apple: { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+  },
   description: en.meta.home.description,
   applicationName: BUSINESS_CONFIG.name,
   authors: [{ name: BUSINESS_CONFIG.name }],

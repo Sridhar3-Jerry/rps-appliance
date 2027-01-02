@@ -12,9 +12,8 @@ import { ServiceVideosSection } from "@/components/sections/ServiceVideosSection
 import { STATIC_TESTIMONIALS } from "@/config/testimonials";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { WhyChooseSection } from "@/components/sections/WhyChooseSection";
-import { JsonLd } from "@/components/seo/JsonLd";
 import { getGoogleReviews } from "@/lib/google-reviews";
-import { buildFaqSchema, buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata } from "@/lib/seo";
 import { en } from "@/locales/en";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -31,8 +30,6 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-const faqSchema = buildFaqSchema(en.home.faq.items);
-
 export default async function HomePage() {
   const googleReviews = await getGoogleReviews();
   const hasGoogleReviews = Boolean(
@@ -42,7 +39,6 @@ export default async function HomePage() {
   return (
     <>
       <link rel="preload" as="image" href="/images/ac-service-salem.jpg" fetchPriority="high" />
-      <JsonLd data={faqSchema} />
       <HeroSection googleReviews={googleReviews} />
       <ServiceCardsSection />
       <ServiceGallery />

@@ -5,9 +5,9 @@ export const en: TranslationDictionary = {
     siteName: "AC Service Salem",
     siteTagline: "AC, Refrigerator & Washing Machine Service in Salem",
     home: {
-      title: "AC Service Salem | 24×7 AC, Fridge & Washing Machine Repair",
+      title: "AC Service & Repair in Salem | 24×7 Doorstep AC Service Salem",
       description:
-        "Book doorstep AC, refrigerator and washing machine repair in Salem, Tamil Nadu. Call or WhatsApp +91 72004 58846 for service around the clock.",
+        "Book certified doorstep AC service across Salem, Tamil Nadu. We offer deep jet wash, gas refill, installation, refrigerator and washing machine repair. Call or WhatsApp +91 72004 58846 for a 5-minute response and arrival within 1 hour.",
     },
     services: {
       title: "Appliance Repair & Installation | AC Service Salem",
@@ -74,8 +74,8 @@ export const en: TranslationDictionary = {
   home: {
     hero: {
       eyebrow: "Doorstep Appliance Service & Repair",
-      title: "Appliance Repair",
-      titleHighlight: "in Salem",
+      title: "Your Appliances Deserve",
+      titleHighlight: "Expert Care.",
       subtitle:
         "Professional AC, refrigerator and washing machine repair services at your doorstep.",
       primaryCta: "Call Now",
@@ -453,6 +453,12 @@ export const en: TranslationDictionary = {
         "Have a question not listed here? Contact our service team directly on phone or WhatsApp.",
       items: [
         {
+          id: "faq-ac-nearby",
+          question: "How do I book AC repair near me in Salem?",
+          answer:
+            "Call or WhatsApp our team with your neighbourhood or PIN code, the type of AC and the problem you’ve noticed. We’ll confirm whether we cover your area and when a technician can visit.",
+        },
+        {
           id: "faq-booking",
           question: "How do I book a service visit with AC Service Salem?",
           answer:
@@ -492,6 +498,59 @@ export const en: TranslationDictionary = {
     },
   },
   servicesPage: {
+    faqs: {
+      ac: [
+        {
+          id: "ac-cleaning",
+          question: "Does weak cooling mean my AC needs a gas refill?",
+          answer: "Not always. We check airflow, filters and coils first. If refrigerant is low, we look for leaks and explain the repair before refilling.",
+        },
+        {
+          id: "ac-wash",
+          question: "When should I book a deep jet wash?",
+          answer: "If airflow stays weak after a filter clean, dirt may be trapped in the coils. We inspect the indoor and outdoor units and recommend the cleaning method for your split or window AC.",
+        },
+        {
+          id: "ac-install",
+          question: "Can you move my AC from Fairlands to Hasthampatti?",
+          answer: "Yes. Send both addresses and the AC capacity on WhatsApp. We can plan removal, check the new mounting point and quote for installation, piping and drainage.",
+        },
+      ],
+      refrigerator: [
+        {
+          id: "fridge-cooling",
+          question: "Why is the freezer cold but the fridge warm?",
+          answer: "In a frost-free fridge, ice buildup or a faulty fan can block cold air from reaching the lower compartment. We check the vents, fan and defrost system.",
+        },
+        {
+          id: "fridge-door",
+          question: "Can you repair a single-door fridge that keeps forming ice?",
+          answer: "Yes. We check whether the door seal is letting in warm air and whether the thermostat is controlling the temperature correctly.",
+        },
+        {
+          id: "fridge-visit",
+          question: "Do you visit homes in Swarnapuri and Five Roads?",
+          answer: "Yes. Share your address, model number and a photo of the problem. Tell us whether you have a single-door, double-door or frost-free refrigerator so we can prepare for the visit.",
+        },
+      ],
+      "washing-machine": [
+        {
+          id: "washer-drain",
+          question: "Why does my front-load washer stop before the spin cycle?",
+          answer: "If water remains in the drum, the machine may pause before spinning. We check the drain filter, hose and pump. A photo of any error code helps us narrow down the fault.",
+        },
+        {
+          id: "washer-spin",
+          question: "Can you repair just the spin tub on a semi-automatic machine?",
+          answer: "Yes. If the wash tub works, we can check the spin motor, timer and lid switch separately and explain which part needs attention.",
+        },
+        {
+          id: "washer-visit",
+          question: "Can I book a top-load washer visit in Ammapet or Suramangalam?",
+          answer: "Yes. Send your location and model on WhatsApp. Mention whether the problem occurs while filling, washing, draining or spinning.",
+        },
+      ],
+    },
     hero: {
       eyebrow: "Service & Repair Catalog",
       title: "Appliance Repair and Installation in Salem",
@@ -511,9 +570,9 @@ export const en: TranslationDictionary = {
       {
         id: "ac",
         eyebrow: "Air Conditioner Services",
-        title: "AC Repair, Installation and Service in Salem",
+        title: "AC Service in Salem for Split and Window Units",
         description:
-          "From seasonal coil cleaning and accurate leak checks to safe wall-bracket installations and shifting, we service both split and window AC systems.",
+          "Book split AC service in Salem for weak airflow, water leaks or routine cleaning. We also repair window units and install or relocate air conditioners.",
         image: "/images/service-ac.jpg",
         imageAlt:
           "Technician checking the filter of a wall-mounted split AC",
@@ -531,28 +590,28 @@ export const en: TranslationDictionary = {
         ],
         offerings: [
           {
-            title: "Routine AC Service & Cleaning",
+            title: "AC Cleaning & Deep Jet Wash",
             description:
-              "Filter washing, indoor evaporator and outdoor condenser cleaning, drain line flushing, and airflow checks to support steady cooling.",
+              "We wash filters, flush the drain and check airflow. For heavy dirt on the coils, ask about an AC jet wash in Salem.",
             serviceType: "general-service",
             cta: "Book AC Service",
           },
           {
             title: "AC Repair & Fault Diagnosis",
             description:
-              "Troubleshooting PCB issues, fan motors, capacitors, sensors, drain blockages, and power tripping with a clear explanation before repair.",
+              "For AC water leakage repair in Salem, we check the drain tray and pipe for blockages. We also diagnose fan, sensor, capacitor and circuit board faults.",
             serviceType: "repair",
             cta: "Book AC Repair",
           },
           {
-            title: "AC Installation & Shifting",
+            title: "AC Installation in Salem",
             description:
               "Careful mounting of indoor and outdoor units, copper pipe routing, drain alignment, vacuuming, and uninstallation for home shifting.",
             serviceType: "installation",
             cta: "Book Installation",
           },
           {
-            title: "Gas Refill & Leak Check",
+            title: "AC Gas Refill in Salem & Leak Repair",
             description:
               "Pressure testing and leak inspection across flare joints and coils before refrigerant refilling to help restore cooling performance.",
             serviceType: "gas-refill",
@@ -563,7 +622,7 @@ export const en: TranslationDictionary = {
       {
         id: "refrigerator",
         eyebrow: "Refrigerator Services",
-        title: "Refrigerator Repair and Maintenance in Salem",
+        title: "Fridge Repair in Salem",
         description:
           "Whether your refrigerator is barely cooling, over-freezing fresh food, or cycling noisily, we diagnose single-door, double-door, and frost-free units systematically.",
         image: "/images/service-refrigerator.jpg",
@@ -814,13 +873,15 @@ export const en: TranslationDictionary = {
   },
   floating: {
     whatsappAria: "Chat with AC Service Salem on WhatsApp",
-    whatsappTooltip: "Chat on WhatsApp",
+    whatsappTooltip: "WhatsApp",
+    responsePromise: "We’ll contact you within 5 minutes and arrive within 1 hour.",
+    servicePromises: "• We’ll contact you within 5 minutes.\n• We’ll arrive within 1 hour.",
     callAria: "Call AC Service Salem now",
     callTooltip: "Call Now",
     mobileCallLabel: "Call Now",
     mobileWhatsappLabel: "WhatsApp",
     whatsappDefaultMessage:
-      "Hello AC Service Salem, I would like to enquire about home AC, refrigerator, washing machine services.",
+      "Hello AC Service Salem, I’d like to book a home service visit.",
     whatsappApplianceMessage: {
       ac: "Hello AC Service Salem, I would like to enquire about AC service and repair.",
       refrigerator:

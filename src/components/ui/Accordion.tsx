@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { MOTION_EASE } from "@/lib/motion";
@@ -55,24 +55,20 @@ export function Accordion({ items }: AccordionProps) {
                 </motion.span>
               </button>
             </h3>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={triggerId}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.28, ease: MOTION_EASE }}
-                  className="overflow-hidden"
-                >
-                  <p className="border-t border-[var(--border-subtle)] pt-3.5 pb-5 pr-2 text-sm leading-relaxed text-[var(--text-secondary)] sm:pr-8 sm:text-[0.96rem]">
-                    {item.answer}
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <motion.div
+              id={panelId}
+              role="region"
+              aria-labelledby={triggerId}
+              initial={false}
+              aria-hidden={!isOpen}
+              animate={{ height: isOpen ? "auto" : 0, opacity: isOpen ? 1 : 0 }}
+              transition={{ duration: 0.28, ease: MOTION_EASE }}
+              className="overflow-hidden"
+            >
+              <p className="border-t border-[var(--border-subtle)] pt-3.5 pb-5 pr-2 text-sm leading-relaxed text-[var(--text-secondary)] sm:pr-8 sm:text-[0.96rem]">
+                {item.answer}
+              </p>
+            </motion.div>
           </SpotlightCard>
         );
       })}

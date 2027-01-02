@@ -1,5 +1,6 @@
 "use client";
 
+import { servicePaths } from "@/config/service-paths";
 import { ServiceAreas } from "@/components/ui/ServiceAreas";
 
 import { motion } from "framer-motion";
@@ -147,7 +148,7 @@ export function ServicesDetailSection({
                   id={section.id}
                   className="flex scroll-mt-28 flex-col rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6"
                 >
-                  <Link href={`/services/${section.id}`} className="group">
+                  <Link href={servicePaths[section.id]} className="group">
                     <Image
                       src={section.image}
                       alt={section.imageAlt}
@@ -163,7 +164,7 @@ export function ServicesDetailSection({
                     {section.offerings.map((item) => (
                       <li key={item.serviceType}>
                         <Link
-                          href={`/services/${section.id}#${item.serviceType}`}
+                          href={`${servicePaths[section.id]}#${item.serviceType}`}
                           className="flex items-center justify-between gap-3 py-3 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--brand-primary)]"
                         >
                           {item.title}
@@ -173,7 +174,7 @@ export function ServicesDetailSection({
                     ))}
                   </ul>
                   <ButtonLink
-                    href={`/services/${section.id}`}
+                    href={servicePaths[section.id]}
                     className="mt-auto"
                   >
                     {t.common.learnMore}
@@ -319,7 +320,7 @@ export function ServicesDetailSection({
                     </div>
                     <nav aria-label={t.servicesPage.quickNavLabel} className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
                       {t.servicesPage.sections.filter(({ id }) => id !== section.id).map(({ id, eyebrow }) => (
-                        <Link key={id} href={`/services/${id}`} className="inline-flex min-h-11 items-center font-semibold text-[var(--brand-primary)] hover:underline">
+                        <Link key={id} href={servicePaths[id]} className="inline-flex min-h-11 items-center font-semibold text-[var(--brand-primary)] hover:underline">
                           {eyebrow} &rarr;
                         </Link>
                       ))}

@@ -398,98 +398,6 @@ html[lang="ta"] .fluid-h3 {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Permanent floating WhatsApp & Phone staggered bounce / ring / pulse        */
-/* -------------------------------------------------------------------------- */
-@keyframes wa-pulse-ring {
-  0% {
-    transform: scale(1);
-    opacity: 0.58;
-  }
-  34% {
-    transform: scale(1.52);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.52);
-    opacity: 0;
-  }
-}
-
-@keyframes phone-pulse-ring {
-  0% {
-    transform: scale(1);
-    opacity: 0.48;
-  }
-  34% {
-    transform: scale(1.48);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1.48);
-    opacity: 0;
-  }
-}
-
-@keyframes float-bounce-a {
-  0%, 70%, 100% {
-    transform: translate3d(0, 0, 0);
-  }
-  77% {
-    transform: translate3d(0, -8px, 0);
-  }
-  83% {
-    transform: translate3d(0, 0, 0);
-  }
-  89% {
-    transform: translate3d(0, -4px, 0);
-  }
-  95% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes float-bounce-b {
-  0%, 70%, 100% {
-    transform: translate3d(0, 0, 0);
-  }
-  77% {
-    transform: translate3d(0, -8px, 0);
-  }
-  83% {
-    transform: translate3d(0, 0, 0);
-  }
-  89% {
-    transform: translate3d(0, -4px, 0);
-  }
-  95% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes phone-ring-interval {
-  0%, 76%, 100% {
-    transform: rotate(0deg);
-  }
-  80% {
-    transform: rotate(-15deg);
-  }
-  83% {
-    transform: rotate(15deg);
-  }
-  86% {
-    transform: rotate(-11deg);
-  }
-  89% {
-    transform: rotate(11deg);
-  }
-  92% {
-    transform: rotate(-5deg);
-  }
-  95% {
-    transform: rotate(0deg);
-  }
-}
-
 @keyframes airflow-drift {
   0% {
     transform: translate3d(-2%, 0, 0);
@@ -503,41 +411,6 @@ html[lang="ta"] .fluid-h3 {
     transform: translate3d(-2%, 0, 0);
     opacity: 0.4;
   }
-}
-
-.animate-wa-bounce {
-  animation: float-bounce-a 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-.animate-phone-bounce {
-  animation: float-bounce-b 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  animation-delay: 2.4s;
-}
-
-.animate-wa-pulse::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  border: 2px solid #25d366;
-  animation: wa-pulse-ring 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  pointer-events: none;
-}
-
-.animate-phone-pulse::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  border: 2px solid var(--brand-primary);
-  animation: phone-pulse-ring 4.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-  animation-delay: 2.1s;
-  pointer-events: none;
-}
-
-.animate-phone-ring {
-  animation: phone-ring-interval 5.6s ease-in-out infinite;
-  transform-origin: center;
 }
 
 .animate-airflow-drift {
@@ -572,16 +445,8 @@ html[lang="ta"] .fluid-h3 {
   }
 }
 
-.floating-safe-pos {
-  right: max(0.875rem, env(safe-area-inset-right));
-  bottom: max(0.875rem, env(safe-area-inset-bottom));
-}
-
-@media (min-width: 640px) {
-  .floating-safe-pos {
-    right: max(1.5rem, env(safe-area-inset-right));
-    bottom: max(1.5rem, env(safe-area-inset-bottom));
-  }
+html {
+  scroll-padding-bottom: calc(8rem + env(safe-area-inset-bottom));
 }
 
 /* Accessible focus outlines */
@@ -597,11 +462,6 @@ html[lang="ta"] .fluid-h3 {
 
   .glow-border-shell::before,
   .btn-cta-ambient::after,
-  .animate-wa-bounce,
-  .animate-phone-bounce,
-  .animate-wa-pulse::before,
-  .animate-phone-pulse::before,
-  .animate-phone-ring,
   .animate-airflow-drift,
   .animate-star-shine {
     animation: none !important;

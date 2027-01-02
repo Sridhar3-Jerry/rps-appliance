@@ -1,3 +1,4 @@
+import { servicePaths } from "@/config/service-paths";
 import { serviceAreas } from "@/config/service-areas";
 import type { Metadata } from "next";
 import { ContactCtaSection } from "@/components/sections/ContactCtaSection";
@@ -48,10 +49,10 @@ const servicesCatalogSchema = {
       position: idx + 1,
       item: {
         "@type": "Service",
-        "@id": `${siteUrl}/services/${section.id}#service`,
+        "@id": `${siteUrl}${servicePaths[section.id]}#service`,
         name: section.title,
         description: section.description,
-        url: `${siteUrl}/services/${section.id}`,
+        url: `${siteUrl}${servicePaths[section.id]}`,
         provider: {
           "@id": `${siteUrl}/#localbusiness`,
         },

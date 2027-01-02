@@ -1,5 +1,6 @@
 "use client";
 
+import { servicePaths } from "@/config/service-paths";
 import {
   ArrowRight,
   Check,
@@ -176,7 +177,7 @@ export function ServiceCardsSection() {
                         <span>{t.home.services.whatsappCta}</span>
                       </ButtonLink>
                       <ButtonLink
-                        href={`/services/${featured.key}`}
+                        href={servicePaths[featured.key]}
                         variant="outline"
                         size="md"
                         className="col-span-full w-full sm:col-auto sm:w-auto"
@@ -301,7 +302,7 @@ export function ServiceCardsSection() {
                         <span>{t.common.whatsappUs}</span>
                       </ButtonLink>
                       <ButtonLink
-                        href={`/services/${service.key}`}
+                        href={servicePaths[service.key]}
                         variant="outline"
                         size="sm"
                         className="col-span-full w-full sm:col-auto sm:w-auto"

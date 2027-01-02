@@ -1,3 +1,4 @@
+import { servicePaths } from "@/config/service-paths";
 import { en } from "@/locales/en";
 import type { MetadataRoute } from "next";
 import { getSiteUrl } from "@/lib/seo";
@@ -19,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     ...en.servicesPage.sections.map(({ id, image }) => ({
-      url: `${baseUrl}/services/${id}`,
+      url: `${baseUrl}${servicePaths[id]}`,
       images: [new URL(image, baseUrl).href],
       changeFrequency: "weekly" as const,
       priority: 0.9,

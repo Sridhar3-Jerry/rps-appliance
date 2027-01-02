@@ -1,5 +1,6 @@
 "use client";
 
+import { isServicePath } from "@/config/service-paths";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronRight, Phone, X } from "lucide-react";
 import Link from "next/link";
@@ -103,7 +104,7 @@ export function MobileMenu({ open, onClose, pathname }: MobileMenuProps) {
                   const isActive =
                     item.href === "/"
                       ? pathname === "/"
-                      : pathname.startsWith(item.href);
+                      : pathname.startsWith(item.href) || (item.href === "/services" && isServicePath(pathname));
                   return (
                     <motion.li
                       key={item.href}

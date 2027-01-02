@@ -1,5 +1,6 @@
 "use client";
 
+import { servicePaths } from "@/config/service-paths";
 import { motion } from "framer-motion";
 import { ChevronDown, Clock, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
@@ -25,7 +26,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
-      <Container className="py-10 pb-[max(9.5rem,calc(8rem+env(safe-area-inset-bottom)))] sm:py-16 sm:pb-24">
+      <Container className="pt-10 pb-[calc(9rem+env(safe-area-inset-bottom))] sm:pt-16">
         <div className="mb-10 flex flex-col items-center gap-5 rounded-2xl bg-gradient-to-r from-[#0b3582] to-[#0957c7] px-5 py-6 text-center text-white sm:px-8 md:flex-row md:justify-between md:text-left">
           <div className="flex flex-col items-center gap-3 md:flex-row md:gap-5">
             <Clock aria-hidden="true" className="h-12 w-12 shrink-0 rounded-full bg-white/15 p-2.5" />
@@ -95,7 +96,7 @@ export function Footer() {
             <ul className="mt-3 flex flex-col gap-1 text-sm sm:mt-4 sm:gap-2.5">
               <li>
                 <Link
-                  href="/services/ac"
+                  href={servicePaths["ac"]}
                   className="inline-flex min-h-9 items-center transition-colors hover:text-[var(--brand-primary)] sm:min-h-0"
                 >
                   {t.footer.acService}
@@ -103,7 +104,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/services/refrigerator"
+                  href={servicePaths["refrigerator"]}
                   className="inline-flex min-h-9 items-center transition-colors hover:text-[var(--brand-primary)] sm:min-h-0"
                 >
                   {t.footer.fridgeService}
@@ -111,7 +112,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/services/washing-machine"
+                  href={servicePaths["washing-machine"]}
                   className="inline-flex min-h-9 items-center transition-colors hover:text-[var(--brand-primary)] sm:min-h-0"
                 >
                   {t.footer.washerService}

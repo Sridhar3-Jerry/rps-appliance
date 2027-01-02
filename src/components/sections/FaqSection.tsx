@@ -1,5 +1,8 @@
 "use client";
 
+import { JsonLd } from "@/components/seo/JsonLd";
+import { buildFaqSchema } from "@/lib/faq-schema";
+import type { ApplianceKey } from "@/types";
 import { Phone } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { trackPhoneClick, trackWhatsAppClick } from "@/lib/analytics";
@@ -15,13 +18,17 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 
-export function FaqSection() {
+export function FaqSection({ appliance }: { appliance?: ApplianceKey }) {
   const { t } = useLanguage();
+  const items = appliance ? t.servicesPage.faqs[appliance] : t.home.faq.items;
   const telHref = toTelHref(BUSINESS_CONFIG.contact.phoneHref);
-  const whatsappUrl = buildWhatsAppUrl(t.floating.whatsappDefaultMessage);
+  const whatsappUrl = buildWhatsAppUrl(
+    appliance ? t.floating.whatsappApplianceMessage[appliance] : t.floating.whatsappDefaultMessage
+  );
 
   return (
     <section className="section-py border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)]">
+      <JsonLd data={buildFaqSchema(items)} />
       <Container>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col gap-6 lg:col-span-4">
@@ -67,7 +74,7 @@ export function FaqSection() {
           </div>
 
           <Reveal className="lg:col-span-8" delay={0.1}>
-            <Accordion items={t.home.faq.items} />
+            <Accordion items={items} />
           </Reveal>
         </div>
       </Container>

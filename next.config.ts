@@ -1,3 +1,4 @@
+import { servicePaths } from "./src/config/service-paths";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -8,6 +9,13 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [320, 420, 640, 768, 1024, 1280, 1440, 1920, 2560],
     imageSizes: [64, 128, 256, 384],
+  },
+  async redirects() {
+    return Object.entries(servicePaths).map(([id, destination]) => ({
+      source: `/services/${id}`,
+      destination,
+      permanent: true,
+    }));
   },
   async headers() {
     return [

@@ -279,6 +279,7 @@ export interface TranslationDictionary {
     };
   };
   servicesPage: {
+    faqs: Record<ApplianceKey, FaqItem[]>;
     hero: {
       eyebrow: string;
       title: string;
@@ -421,6 +422,8 @@ export interface TranslationDictionary {
   floating: {
     whatsappAria: string;
     whatsappTooltip: string;
+    responsePromise: string;
+    servicePromises: string;
     callAria: string;
     callTooltip: string;
     mobileCallLabel: string;
